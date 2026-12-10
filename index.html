@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fafafa">
+<title>Comp Budget Lab: labour cost, salary review and pay gap models</title>
+<meta name="description" content="Open tools for reward and finance teams: pay gap cost to close, salary review budget, vacancy calendar and payroll budget vs actual. They run in your browser; your data stays on your computer.">
+<meta property="og:title" content="Every people decision has a price">
+<meta property="og:description" content="Open tools for reward and finance teams. They run in your browser; your data stays on your computer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://olgadimitrovagit.github.io/comp-budget-lab/">
+<meta property="og:image" content="https://olgadimitrovagit.github.io/comp-budget-lab/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Comp Budget Lab. Every people decision has a price.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="vendor/inter/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 29 10 16 17 3 10z' fill='%23c4c5d5'/%3E%3Cpath d='M3 10 16 17v12L3 22z' fill='%238f8fa3'/%3E%3Cpath d='M29 10 16 17v12l13-7z' fill='%23000'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css?v=en1">
+<script>
+  // Hide animated elements until the intro starts; show them anyway if scripts fail.
+  document.documentElement.classList.add('js');
+  setTimeout(function () {
+    if (!window.heroStarted) document.documentElement.classList.remove('js');
+  }, 2500);
+</script>
+</head>
+<body>
+<section class="hero" id="top">
+  <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="logo" href="#top" data-intro="logo" aria-label="Comp Budget Lab">
+      <span>Comp Budget</span><b>Lab</b>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
+    <nav class="menu" id="menu" aria-label="Page sections">
+      <a href="#tools" data-intro="drop">Open tools</a>
+      <a href="#materials" data-intro="drop">Reading</a>
+      <a href="#services" data-intro="drop">How I can help</a>
+    </nav>
+    <a class="btn btn-small" data-intro="drop" href="https://www.linkedin.com/in/olga-dimitrova-04311742a/" target="_blank" rel="noopener">Message me</a>
+  </header>
+
+  <div class="hero-copy">
+    <h1>
+      <span class="line"><span data-line="3">Every people</span></span>
+      <span class="line"><span data-line="2">decision</span></span>
+      <span class="line"><span data-line="1">has a price</span></span>
+    </h1>
+    <p class="hero-sub" data-intro="note">For reward and finance leaders:<br> salary reviews, payroll budgets and pay gaps,<br> costed before the budget is signed off</p>
+  </div>
+
+  <div class="hero-cta"><a class="btn btn-main" data-intro="pill" href="#tools"><span>Try the tools on your own numbers</span></a></div>
+
+</section>
+
+<main>
+<section class="section section-tools" id="tools" aria-labelledby="tools-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 id="tools-title">Try the tools on your own numbers</h2>
+      <p class="lede"><span>The tools run in your browser, even offline, and your data never leaves your computer.</span> <span>Each one comes with an Excel model with live formulas and the method behind it.</span></p>
+    </div>
+    <ul class="tools">
+      <li class="tool reveal">
+        <h3>Pay gap: cost to close</h3>
+        <p>What it costs to close the unexplained gender pay gap under the EU Pay Transparency Directive: minimum compliance or full equalisation.</p>
+        <a class="tool-cta" href="pay-gap-calculator/" target="_blank" rel="noopener">Open the calculator<svg class="tool-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <ul class="tool-files">
+          <li><a href="pay-gap-calculator/pay-gap-model.xlsx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>Excel model</a></li>
+          <li><a href="pay-gap-calculator/sample.csv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Sample data</a></li>
+        </ul>
+      </li>
+      <li class="tool reveal">
+        <h3>Salary review</h3>
+        <p>Merit matrix and the review&#8217;s impact on labour cost.</p>
+        <a class="tool-cta" href="merit-matrix-calculator/" target="_blank" rel="noopener">Open the calculator<svg class="tool-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <ul class="tool-files">
+          <li><a href="merit-matrix-calculator/merit-model.xlsx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>Excel model</a></li>
+          <li><a href="merit-matrix-calculator/sample-employees.csv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Sample employees</a></li>
+          <li><a href="merit-matrix-calculator/sample-salary-ranges.csv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Sample pay ranges</a></li>
+        </ul>
+      </li>
+      <li class="tool reveal">
+        <h3>Vacancy calendar</h3>
+        <p>What open roles cost, and which start dates to defer to meet the payroll target.</p>
+        <a class="tool-cta" href="vacancy-calendar/" target="_blank" rel="noopener">Open the calendar<svg class="tool-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <ul class="tool-files">
+          <li><a href="vacancy-calendar/vacancy-calendar-model.xlsx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>Excel model</a></li>
+          <li><a href="vacancy-calendar/sample-positions.csv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Sample roles</a></li>
+          <li><a href="vacancy-calendar/sample-hiring-history.csv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Sample hiring history</a></li>
+          <li><a href="vacancy-calendar/method.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>How it works</a></li>
+        </ul>
+      </li>
+      <li class="tool reveal">
+        <h3>Payroll budget vs actual</h3>
+        <p>An early-warning dashboard: where payroll spend departs from budget, and by how much.</p>
+        <a class="tool-cta" href="budget-plan-fact/" target="_blank" rel="noopener">Open the dashboard<svg class="tool-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <ul class="tool-files">
+          <li><a href="budget-plan-fact/budget-plan-fact-model.xlsx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>Excel model</a></li>
+          <li><a href="budget-plan-fact/sample.csv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Sample data</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="tools-ask">
+      <p class="tools-ask-q">Ran it on your own numbers and have a question? Message me and we&#8217;ll go through it.</p>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/olga-dimitrova-04311742a/" target="_blank" rel="noopener"><span>Ask a question</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tools" id="materials" aria-labelledby="materials-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 id="materials-title">Reading for reward and finance teams</h2>
+    </div>
+    <ul class="tools">
+      <li class="tool reveal">
+        <h3>First pay gap report: data map</h3>
+        <p>One page: the seven indicators the directive requires, the fields each one needs, where they usually sit and what is usually missing.</p>
+        <a class="tool-cta" href="pay-gap-calculator/first-report-data-map.pdf" target="_blank" rel="noopener">Download PDF<svg class="tool-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </li>
+      <li class="tool reveal">
+        <h3>Salary review 2027 in five screens</h3>
+        <p>The review in the order I would calculate it: market position, then the unexplained pay gap, then merit by rating.</p>
+        <a class="tool-cta" href="materials/salary-review-2027-carousel.pdf" target="_blank" rel="noopener">Download PDF<svg class="tool-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <ul class="tool-files">
+          <li><a href="https://www.linkedin.com/pulse/salary-review-calculator-what-works-out-why-your-data-olga-dimitrova-uukhe" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Read the article</a></li>
+        </ul>
+      </li>
+      <li class="tool reveal">
+        <h3>Payroll Budget Monitor</h3>
+        <p>An open payroll budget dashboard: your CSV in, a link for your HRD out.</p>
+        <a class="tool-cta" href="materials/carousel-payroll-budget-monitor.pdf" target="_blank" rel="noopener">Download PDF<svg class="tool-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section svc" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <svg class="svc-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+      <linearGradient id="svc-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dae6"/><stop offset="1" stop-color="#c4c5d5"/></linearGradient>
+      <linearGradient id="svc-left" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f0f5"/><stop offset="1" stop-color="#dcdbe6"/></linearGradient>
+      <linearGradient id="svc-sil" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c9cad8"/><stop offset="1" stop-color="#d8d9e4"/></linearGradient>
+      <linearGradient id="svc-goldg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9c865e"/><stop offset=".4" stop-color="#c8b292"/><stop offset=".75" stop-color="#cbbca6"/><stop offset="1" stop-color="#cfd0dd"/></linearGradient>
+    </defs></svg>
+
+    <div class="svc-grid">
+      <div class="svc-side">
+        <h2 id="services-title" class="drop-head"><span class="line"><span>When it is</span></span> <span class="line"><span>time to act</span></span></h2>
+        <p class="lede reveal">How I can help</p>
+        <div class="svc-list reveal" role="tablist" aria-label="Client situations" aria-orientation="vertical">
+        <button class="svc-it" type="button" role="tab" id="svc-tab-0" aria-controls="svc-pane-0" aria-selected="true" tabindex="0"><svg class="svc-cube" viewBox="0 0 40 42" aria-hidden="true" focusable="false"><g stroke-linejoin="round" stroke-width="1.6"><path d="M20 1 39 10.5 20 20 1 10.5Z" fill="url(#svc-top)" stroke="url(#svc-top)"/><path d="M1 10.5 20 20 20 41 1 31.5Z" fill="url(#svc-left)" stroke="url(#svc-left)"/><path d="M20 20 39 10.5 39 31.5 20 41Z" fill="url(#svc-sil)" stroke="url(#svc-sil)"/><path class="svc-gold" d="M20 20 39 10.5 39 31.5 20 41Z" fill="url(#svc-goldg)" stroke="url(#svc-goldg)"/></g><path d="M20 20 39 10.5" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/></svg><span>Payroll is growing faster than revenue</span><svg class="svc-arr" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5"/></svg><svg class="svc-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+        <button class="svc-it" type="button" role="tab" id="svc-tab-1" aria-controls="svc-pane-1" aria-selected="false" tabindex="-1"><svg class="svc-cube" viewBox="0 0 40 42" aria-hidden="true" focusable="false"><g stroke-linejoin="round" stroke-width="1.6"><path d="M20 1 39 10.5 20 20 1 10.5Z" fill="url(#svc-top)" stroke="url(#svc-top)"/><path d="M1 10.5 20 20 20 41 1 31.5Z" fill="url(#svc-left)" stroke="url(#svc-left)"/><path d="M20 20 39 10.5 39 31.5 20 41Z" fill="url(#svc-sil)" stroke="url(#svc-sil)"/><path class="svc-gold" d="M20 20 39 10.5 39 31.5 20 41Z" fill="url(#svc-goldg)" stroke="url(#svc-goldg)"/></g><path d="M20 20 39 10.5" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/></svg><span>Next year&#8217;s payroll budget</span><svg class="svc-arr" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5"/></svg><svg class="svc-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+        <button class="svc-it" type="button" role="tab" id="svc-tab-2" aria-controls="svc-pane-2" aria-selected="false" tabindex="-1"><svg class="svc-cube" viewBox="0 0 40 42" aria-hidden="true" focusable="false"><g stroke-linejoin="round" stroke-width="1.6"><path d="M20 1 39 10.5 20 20 1 10.5Z" fill="url(#svc-top)" stroke="url(#svc-top)"/><path d="M1 10.5 20 20 20 41 1 31.5Z" fill="url(#svc-left)" stroke="url(#svc-left)"/><path d="M20 20 39 10.5 39 31.5 20 41Z" fill="url(#svc-sil)" stroke="url(#svc-sil)"/><path class="svc-gold" d="M20 20 39 10.5 39 31.5 20 41Z" fill="url(#svc-goldg)" stroke="url(#svc-goldg)"/></g><path d="M20 20 39 10.5" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/></svg><span>Labour cost analysis takes weeks</span><svg class="svc-arr" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5"/></svg><svg class="svc-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+        <button class="svc-it" type="button" role="tab" id="svc-tab-3" aria-controls="svc-pane-3" aria-selected="false" tabindex="-1"><svg class="svc-cube" viewBox="0 0 40 42" aria-hidden="true" focusable="false"><g stroke-linejoin="round" stroke-width="1.6"><path d="M20 1 39 10.5 20 20 1 10.5Z" fill="url(#svc-top)" stroke="url(#svc-top)"/><path d="M1 10.5 20 20 20 41 1 31.5Z" fill="url(#svc-left)" stroke="url(#svc-left)"/><path d="M20 20 39 10.5 39 31.5 20 41Z" fill="url(#svc-sil)" stroke="url(#svc-sil)"/><path class="svc-gold" d="M20 20 39 10.5 39 31.5 20 41Z" fill="url(#svc-goldg)" stroke="url(#svc-goldg)"/></g><path d="M20 20 39 10.5" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/></svg><span>Every business request needs a new report</span><svg class="svc-arr" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5"/></svg><svg class="svc-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+        </div>
+      </div>
+      <div class="svc-card reveal">
+        <article class="svc-pane" role="tabpanel" id="svc-pane-0" aria-labelledby="svc-tab-0" tabindex="0">
+          <div class="sc-head"><h3>Labour cost review</h3></div>
+          <p class="sc-sum">Over the year payroll grew faster than revenue, nobody has put numbers on why, and the inflated base is already rolling into next year&#8217;s budget.</p>
+          <div class="sc-box"><p class="sc-label">What I analyse</p><ul class="sc-list"><li><b>The contribution of each driver</b><span>Headcount, salary increases, bonuses and workforce mix.</span></li><li><b>The limit of justified growth</b><span>Where justified growth ends and excess cost begins.</span></li></ul></div>
+          <div class="sc-gets"><p class="sc-label sc-gold">What you get</p><ul class="sc-list sc-list-gold"><li><b>Costed scenarios for reducing payroll</b><span>The effect and the risks of each.</span></li></ul></div>
+          <div class="svc-foot"><p class="svc-price"><b>Fixed-scope project</b></p><a class="sc-btn" href="https://www.linkedin.com/in/olga-dimitrova-04311742a/" target="_blank" rel="noopener">Discuss labour cost<svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a></div>
+        </article>
+        <article class="svc-pane" role="tabpanel" id="svc-pane-1" aria-labelledby="svc-tab-1" tabindex="0" hidden>
+          <div class="sc-head"><h3>Payroll budget</h3></div>
+          <p class="sc-sum">Managers&#8217; requests are in, the total is over the payroll target, and the budget is due for approval in a few weeks.</p>
+          <div class="sc-box"><p class="sc-label">What I analyse</p><ul class="sc-list"><li><b>Headcount requests and projects</b><span>How well each one is justified.</span></li></ul></div>
+          <div class="sc-gets"><p class="sc-label sc-gold">What you get</p><ul class="sc-list sc-list-gold"><li><b>A budget model within the target</b><span>Ready to present.</span></li><li><b>A ranking of projects</b><span>What to fund first.</span></li><li><b>Scenarios for cutting the budget</b><span>With the consequences of each.</span></li></ul></div>
+          <div class="svc-foot"><p class="svc-price"><b>Fixed-scope project</b></p><a class="sc-btn" href="https://www.linkedin.com/in/olga-dimitrova-04311742a/" target="_blank" rel="noopener">Discuss the budget<svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a></div>
+        </article>
+        <article class="svc-pane" role="tabpanel" id="svc-pane-2" aria-labelledby="svc-tab-2" tabindex="0" hidden>
+          <div class="sc-head"><h3>Monthly labour cost analysis</h3></div>
+          <p class="sc-sum">The monthly labour cost report is put together by hand over weeks, and variances show up when it is too late to act on them.</p>
+          <div class="sc-gets"><p class="sc-label sc-gold">What you get</p><ul class="sc-tiles"><li><b>One model</b><span>The full picture of labour cost.</span></li><li><b>Labour costs by project</b><span>Consolidated automatically.</span></li><li><b>A reporting cycle</b><span>From data collection to variance analysis and forecast, every month.</span></li><li><b>A monthly variance review</b><span>With your team, so decisions rest on the numbers.</span></li></ul></div>
+          <div class="svc-foot"><p class="svc-price"><b>Fixed-scope project</b></p><a class="sc-btn" href="https://www.linkedin.com/in/olga-dimitrova-04311742a/" target="_blank" rel="noopener">Discuss monthly reporting<svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a></div>
+        </article>
+        <article class="svc-pane" role="tabpanel" id="svc-pane-3" aria-labelledby="svc-tab-3" tabindex="0" hidden>
+          <div class="sc-head"><h3>Reporting for managers</h3></div>
+          <p class="sc-sum">While HR rebuilds the data for every request, the business puts decisions off.</p>
+          <div class="sc-gets"><p class="sc-label sc-gold">What you get</p><ul class="sc-tiles"><li><b>Reports from your system extracts</b><span>Without manual rework.</span></li><li><b>Dashboards for each role</b><span>For HR business partners, business leaders and the C&amp;B team.</span></li><li><b>Role-based access</b><span>Each manager sees only their own unit.</span></li><li><b>Training for your team</b><span>At the end of the project.</span></li></ul></div>
+          <div class="svc-foot"><p class="svc-price"><b>Fixed-scope project</b></p><a class="sc-btn" href="https://www.linkedin.com/in/olga-dimitrova-04311742a/" target="_blank" rel="noopener">Discuss reporting<svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section final" aria-labelledby="final-title">
+  <div class="wrap reveal">
+    <h2 id="final-title">Start with a message</h2>
+    <p class="lede">Send me a couple of lines on LinkedIn: how many people you employ and what is happening with your labour costs. I&#8217;ll reply in writing with the data I would need and how I would approach it.</p>
+    <div class="final-actions">
+      <a class="btn btn-main" href="https://www.linkedin.com/in/olga-dimitrova-04311742a/" target="_blank" rel="noopener"><span>Message me on LinkedIn</span></a>
+      <figure class="who">
+        <img src="img/founder.webp" alt="Olga Dimitrova" width="72" height="72" loading="lazy" decoding="async">
+        <figcaption><b>Olga Dimitrova</b><span>founder of Comp Budget Lab</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p>Comp Budget Lab, Olga Dimitrova. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Demo data in the tools is synthetic.</p>
+    <nav class="foot-links" aria-label="Contact">
+      <a href="https://www.linkedin.com/in/olga-dimitrova-04311742a/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/sections.js?v=en1"></script>
+<script src="js/services.js?v=en1"></script>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script>
+  // Phones run the hero scene live with its copy already in place. Reduced motion or a
+  // weak device keeps the hero still (.hero-still, img/still-hero.webp).
+  (function () {
+    var phone = window.matchMedia('(max-width: 760px)');
+    var root = document.documentElement;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      (navigator.deviceMemory && navigator.deviceMemory < 4) ||
+      (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4);
+    var added = {};
+    function add(src) {
+      if (added[src]) return;
+      added[src] = true;
+      var s = document.createElement('script');
+      s.type = 'module';
+      s.src = src;
+      s.async = false;
+      document.body.appendChild(s);
+    }
+    var hero = 'js/hero.js?v=1210b';
+    function loadAll() {
+      root.classList.remove('stills', 'hero-still');
+      [hero].forEach(add);
+    }
+    if (!phone.matches || /[?&]scenes=1/.test(location.search)) { loadAll(); return; }
+    root.classList.add('stills');
+    window.heroStarted = true;
+    if (still) root.classList.add('hero-still');
+    else add(hero);
+    phone.addEventListener('change', function () { if (!phone.matches) loadAll(); });
+  })();
+</script>
+</body>
+</html>

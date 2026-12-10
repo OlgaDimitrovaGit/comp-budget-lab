@@ -1,0 +1,938 @@
+@font-face {
+  font-family: "Inter";
+  src: url("../vendor/inter/inter-cyrillic-opsz-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+20BD, U+2116;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../vendor/inter/inter-latin-ext-opsz-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20BC, U+20BE-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../vendor/inter/inter-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #fafafa;
+  --ink: #000000;
+  --on-ink: #ffffff;
+  --muted: #494949;
+  /* One layout pixel of the 1440x900 reference frame. */
+  --u: clamp(0.62px, min(calc(100vw / 1440), calc(100vh / 900)), 1.6px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.hero {
+  position: relative;
+  height: calc(900 * var(--u));
+  overflow: hidden;
+}
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Fixed so the menu and the Telegram button stay reachable while reading. */
+.bar {
+  position: fixed;
+  z-index: 20;
+  top: calc(32 * var(--u));
+  left: calc(100 * var(--u));
+  right: calc(100 * var(--u));
+  height: calc(40 * var(--u));
+  display: flex;
+  align-items: center;
+}
+/* Backing strip appears only after the hero top scrolls away, so the intro frame is unchanged. */
+.bar::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(104 * var(--u));
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.bar.is-stuck::before { opacity: 1; }
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  font-size: calc(21 * var(--u));
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.logo b {
+  display: inline-flex;
+  align-items: center;
+  height: calc(40 * var(--u));
+  padding: 0 calc(9 * var(--u));
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 700;
+}
+.menu {
+  display: flex;
+  gap: calc(22 * var(--u));
+  margin-left: calc(42 * var(--u));
+  font-size: max(12px, calc(14 * var(--u)));
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.menu > a:hover, .dd > a:hover { opacity: 0.6; }
+.menu-toggle { display: none; }
+
+/* Services dropdown: opens on hover and on keyboard focus, so it works without a script. */
+.dd { position: relative; }
+/* Stroke chevron, as in the reference menu: same weight as the item icons, not a filled triangle. */
+.dd > a::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.dd:hover > a::after, .dd:focus-within > a::after { transform: translateY(0) rotate(225deg); }
+.dd-panel {
+  position: absolute;
+  top: 100%;
+  left: -14px;
+  padding-top: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+.dd:hover .dd-panel, .dd:focus-within .dd-panel { opacity: 1; visibility: visible; transform: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+.dd.is-closed .dd-panel { opacity: 0; visibility: hidden; }
+/* Three service groups, one link each: the reader picks a direction, the section shows the situations.
+   Rows use the top menu's own type (14u, 500): the owner found the reference's 15px semibold too loud. */
+.dd-in {
+  display: grid;
+  min-width: 248px;
+  padding: 8px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #ecebf1, 0 16px 32px -16px rgba(90, 88, 120, 0.28);
+}
+.dd-in a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: max(12px, calc(14 * var(--u)));
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+.dd-in a:hover, .dd-in a:focus-visible { background: #f3f3f6; }
+.dd-ic { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+.btn:hover { background: #2b2b2b; }
+.btn-small {
+  margin-left: auto;
+  height: max(36px, calc(40 * var(--u)));
+  padding: 0 max(14px, calc(16 * var(--u)));
+  font-size: max(13px, calc(14 * var(--u)));
+}
+.btn-main {
+  height: max(48px, calc(54 * var(--u)));
+  padding: 0 max(28px, calc(34 * var(--u)));
+  font-size: max(15px, calc(16 * var(--u)));
+}
+
+.hero-copy {
+  position: absolute;
+  z-index: 2;
+  top: calc(174 * var(--u));
+  left: calc(100 * var(--u));
+}
+h1 {
+  margin: 0 0 calc(44 * var(--u));
+  font-size: calc(62 * var(--u));
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+  white-space: nowrap;
+}
+.line > span { display: block; }
+/* Sub-line under the H1: same voice as the lede under the Results heading (owner, 21.11):
+   20u, muted, 1.4, 22u below the heading; the narrow measure keeps it left of cube 1. */
+.hero-sub {
+  max-width: calc(560 * var(--u));
+  margin: calc(-22 * var(--u)) 0 calc(40 * var(--u));
+  color: var(--muted);
+  font-size: max(15px, calc(20 * var(--u)));
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.alt-link {
+  display: block;
+  width: fit-content;
+  margin-top: calc(16 * var(--u));
+  font-size: max(13px, calc(14 * var(--u)));
+  font-weight: 500;
+  line-height: 1.2;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+.alt-link:hover { opacity: 0.6; }
+/* Hero CTA sits where the reference has its grey bottom line: pill centre at y 800 of 900 (owner, 26.11). */
+.hero-cta { position: absolute; z-index: 2; top: calc(773 * var(--u)); left: calc(100 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(14 * var(--u)); }
+
+/* ---------- Sections below the hero ---------- */
+:root {
+  --line: #e2e1e8;      /* passport shadow tone, used for rules */
+  --silver: #cfd0dd;    /* cube silver */
+  --cube-top: #c4c5d5;  /* cube top face */
+  --cube-side: #8f8fa3; /* cube shadow face */
+  --gold: #9c865e;      /* gold accent: the kept, approved amount */
+  --pad: max(20px, calc(100 * var(--u)));
+}
+/* Each section fills the screen like the hero, so a menu jump shows one section only.
+   Top padding clears the fixed bar strip (104u); the margins around it are kept small (owner, 27.11)
+   so the prices and tools sections fit a 1440x900 screen whole. */
+.section {
+  --bar-h: calc(104 * var(--u));
+  min-height: 100svh;
+  padding: calc(var(--bar-h) + clamp(12px, 1.2vw, 20px)) 0 clamp(24px, 2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* Portrait tablets and phones: the screen is taller than most sections, so filling it
+   would leave bands of empty background between them. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .section { min-height: 0; }
+}
+.section > .wrap { width: 100%; }
+.wrap { padding: 0 var(--pad); max-width: 1440px; margin: 0 auto; }
+.head { max-width: 860px; margin-bottom: clamp(32px, 4vw, 56px); }
+/* One section-heading size for every section (owner, 27.11): 52u, the same unit as the hero,
+   so the headings keep one step below the 62u H1 on any screen. */
+h2 {
+  margin: 0;
+  font-size: max(32px, calc(52 * var(--u)));
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+h3 { margin: 0; font-weight: 500; letter-spacing: -0.02em; }
+h2, h3, .qa summary > span { text-wrap: balance; }
+p, ul { margin: 0; }
+p, li { text-wrap: pretty; }
+.lede {
+  margin-top: 18px;
+  max-width: 640px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.label:not(:first-child) { margin-top: 24px; }
+.plus { position: relative; width: 40px; height: 40px; border: 1px solid var(--ink); border-radius: 999px; }
+.plus::before, .plus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s ease;
+}
+.plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+.qa summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* Services: situations on the left, the chosen one opens on the right. */
+.svc-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* The section grows with the type on wide screens, as the hero stage does. */
+.svc .wrap { max-width: max(1440px, calc(1440 * var(--u))); }
+.svc-grid {
+  max-width: max(1240px, calc(1240 * var(--u)));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, max(460px, calc(460 * var(--u)))) minmax(0, 1fr);
+  gap: calc(80 * var(--u));
+  align-items: center;
+}
+.svc .lede { margin-top: calc(18 * var(--u)); max-width: 22em; font-size: max(16px, calc(20 * var(--u))); }
+.svc-list { margin-top: calc(44 * var(--u)); display: grid; gap: calc(4 * var(--u)); }
+.svc-it {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: max(20px, calc(20 * var(--u)));
+  width: 100%;
+  padding: max(14px, calc(14 * var(--u))) max(16px, calc(16 * var(--u))) max(14px, calc(14 * var(--u))) 0;
+  color: var(--muted);
+  font-size: max(19px, calc(20 * var(--u)));
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  transition: color 0.25s ease;
+}
+/* Idle row: pale silver cube. The chosen row's cube tilts, grows and shows its gold face. */
+.svc-cube {
+  flex: none;
+  width: max(30px, calc(30 * var(--u)));
+  height: max(32px, calc(32 * var(--u)));
+  overflow: visible;
+  opacity: 0.55;
+  transform-origin: 50% 60%;
+  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1), filter 0.35s ease, opacity 0.3s ease;
+}
+.svc-gold { opacity: 0; transition: opacity 0.35s ease; }
+.svc-arr { flex: none; margin-left: auto; width: calc(22 * var(--u)); opacity: 0; transform: translateX(calc(-8 * var(--u))); transition: opacity 0.25s ease, transform 0.25s ease; }
+.svc-it:hover { color: var(--ink); }
+.svc-it:hover .svc-cube { opacity: 1; transform: translateY(calc(-3 * var(--u))); }
+.svc-it:hover .svc-arr { opacity: 0.35; transform: none; }
+.svc-it[aria-selected="true"] { color: var(--ink); }
+.svc-it[aria-selected="true"] .svc-cube { opacity: 1; transform: translateY(calc(-4 * var(--u))) rotate(-14deg) scale(1.45); filter: drop-shadow(0 calc(7 * var(--u)) calc(6 * var(--u)) rgba(95, 90, 125, 0.32)); }
+.svc-it[aria-selected="true"] .svc-gold { opacity: 1; }
+.svc-it[aria-selected="true"] .svc-arr { opacity: 1; transform: none; }
+.svc-it:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+/* The chosen situation as a white card: cool light in the top corner like the hero lighting,
+   gold for what the client gets, the cube's top face as the bullet. */
+.svc { --tint: #f2f2f6; /* oklch(0.962 0.006 286), hex so contrast checks can read it */ }
+/* All situations share one grid cell, so the column is as tall as the longest one and the
+   section does not jump between tabs; hidden ones keep their space but are not shown. */
+.svc-card { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.svc-pane {
+  grid-area: 1 / 1;
+  padding: calc(40 * var(--u)) calc(44 * var(--u)) calc(32 * var(--u));
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: radial-gradient(110% 55% at 0% 0%, oklch(0.95 0.01 286 / 0.85) 0%, oklch(1 0 0 / 0) 58%), #fff;
+  box-shadow: 0 1px 2px oklch(0.2 0.02 286 / 0.04), 0 20px 44px -24px oklch(0.35 0.03 286 / 0.14);
+}
+.svc-pane[hidden] { display: block; visibility: hidden; }
+.svc-pane.is-in { animation: svc-in 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes svc-in { from { opacity: 0; transform: translateY(6px); } }
+.svc-pane:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.sc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.svc-pane h3 { font-size: max(23px, calc(31 * var(--u))); font-weight: 500; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+.sc-sum { margin-top: 12px; max-width: 62ch; color: var(--muted); font-size: max(15px, calc(16 * var(--u))); line-height: 1.55; }
+.sc-label { color: var(--muted); font-size: 11px; font-weight: 600; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; }
+.sc-gold { color: #7d6943; } /* darker than --gold: 11px caps need 4.5:1 on white */
+.sc-box { margin-top: 20px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--tint); }
+.sc-gets { margin-top: 20px; padding: 0 4px; }
+.sc-box .sc-label, .sc-gets .sc-label { margin-bottom: 10px; }
+.sc-list { list-style: none; padding: 0; display: grid; gap: 12px; }
+.sc-list li { position: relative; padding-left: 20px; color: var(--muted); font-size: max(14px, calc(15 * var(--u))); line-height: 1.48; }
+.sc-list b, .sc-tiles b { color: var(--ink); font-weight: 500; }
+/* Lead on its own line, the detail under it: no dash between them. */
+.sc-list b { display: block; margin-bottom: 2px; }
+.sc-list span, .sc-tiles span { display: block; }
+/* Avoid one- or two-word last lines in card copy. */
+.sc-sum, .sc-list span, .sc-tiles span { text-wrap: pretty; }
+.sc-list b, .sc-tiles b { text-wrap: balance; }
+/* Two tile columns need room: in a card narrower than 560px they stack. */
+.svc-card { container-type: inline-size; }
+@container (max-width: 559px) { .svc-card .sc-tiles { grid-template-columns: minmax(0, 1fr); } }
+.sc-list li::before, .sc-tiles li::before { content: ""; position: absolute; left: 0; top: 0.58em; width: 7px; height: 7px; background: var(--cube-top); transform: rotate(45deg) scaleY(0.75); }
+.sc-list-gold li::before, .sc-tiles li::before { background: var(--gold); }
+.sc-tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sc-tiles li { position: relative; display: grid; align-content: start; gap: 4px; padding: 16px 16px 16px 34px; border: 1px solid var(--line); border-radius: 12px; background: oklch(0.962 0.006 286 / 0.8); }
+.sc-tiles li::before { left: 16px; top: calc(16px + 0.58em); }
+.sc-tiles b { font-size: max(14px, calc(15 * var(--u))); line-height: 1.35; }
+.sc-tiles span { color: var(--muted); font-size: max(13.5px, calc(14 * var(--u))); line-height: 1.45; }
+.svc-foot { margin-top: calc(32 * var(--u)); padding-top: 20px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.svc-price { display: grid; gap: 2px; }
+/* Wide screens: each situation keeps its own height, as in the Lovable layout, so a short one
+   has no empty band above its footer. The column still reserves the longest one's height, so the
+   page below does not jump; the card and the left column are both centred in that space. */
+@media (min-width: 1024px) {
+  .svc-side { align-self: center; }
+  .svc-card { align-items: center; }
+  .svc-foot { margin-top: max(32px, calc(32 * var(--u))); }
+  /* Laptop screens keep the Lovable card sizes (40px padding, 31px title, 15px list) instead of
+     shrinking with --u; only screens wider than 1440px scale them up. */
+  .svc-pane { padding: max(40px, calc(40 * var(--u))) max(44px, calc(44 * var(--u))) max(32px, calc(32 * var(--u))); }
+  .svc-pane h3 { font-size: max(31px, calc(31 * var(--u))); }
+  .sc-sum { font-size: max(16px, calc(16 * var(--u))); }
+  .sc-list li { font-size: max(15px, calc(15 * var(--u))); }
+  .sc-tiles b { font-size: max(15px, calc(15 * var(--u))); }
+  .sc-tiles span { font-size: max(14px, calc(14 * var(--u))); }
+  .svc-price b { font-size: max(17px, calc(17 * var(--u))); }
+}
+.svc-price b { font-size: max(16px, calc(17 * var(--u))); font-weight: 500; letter-spacing: -0.01em; }
+.svc-price span { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.sc-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 50px; padding: 0 24px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 500; white-space: nowrap; transition: opacity 0.2s ease; }
+.sc-btn:hover { opacity: 0.85; }
+.sc-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.sc-btn svg { width: 18px; height: 12px; }
+/* Phone and tablet chevron: shown below 1024px, where the card opens under its row. */
+.svc-chev { display: none; flex: none; margin-left: auto; width: 16px; height: 16px; transition: transform 0.25s ease; }
+
+
+/* Results strip. */
+/* Results: a 1440x900 stage like the hero, scene drawn by js/cases.js. */
+.section-cases { padding: 0; overflow: hidden; }
+.cases-stage { position: relative; width: 100%; max-width: calc(1440 * var(--u)); height: calc(900 * var(--u)); margin: 0 auto; }
+.cases-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.cases-head { position: absolute; z-index: 1; left: calc(100 * var(--u)); top: calc(150 * var(--u)); max-width: calc(720 * var(--u)); }
+.cases-head h2 { line-height: 1.02; }
+.stats { list-style: none; padding: 0; position: absolute; z-index: 1; left: calc(100 * var(--u)); right: calc(100 * var(--u)); bottom: calc(42 * var(--u)); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(20 * var(--u)); }
+.stat { background: #fff; border-radius: calc(20 * var(--u)); height: calc(174 * var(--u)); padding: calc(30 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; }
+.stat-num { font-size: calc(44 * var(--u)); font-weight: 500; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* Odometer for the result figures (sections.js): one window per digit, 1.4em tall with
+   negative margins so the line box stays 1em; the faded edges soften a digit rolling in. */
+.odo { display: inline-flex; vertical-align: top; }
+.odo-col { display: inline-block; width: 1ch; height: 1.4em; margin: -0.2em 0; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.odo-strip { display: block; width: 1ch; line-height: 1.4em; white-space: normal; word-break: break-all; will-change: transform; }
+.stat-text { color: var(--muted); font-size: max(14px, calc(18 * var(--u))); line-height: 1.35; }
+
+/* Prices: the same white card as the services pane, so the two sections read as one system.
+   Rows (cubes, name, price, list, button) align across cards through subgrid.
+   Cubes show the size of the format: one for a check, three for a project, a row for
+   monthly support; only the last cube carries the gold face, like the selected service. */
+#prices .wrap { max-width: max(1440px, calc(1440 * var(--u))); }
+#prices .head { max-width: max(860px, calc(860 * var(--u))); margin-bottom: calc(26 * var(--u)); }
+#prices .lede { margin-top: calc(18 * var(--u)); font-size: max(16px, calc(20 * var(--u))); }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr auto; gap: 0 max(16px, calc(20 * var(--u))); }
+.plan-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.plan { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; padding: max(22px, calc(30 * var(--u))) max(22px, calc(36 * var(--u))) max(22px, calc(28 * var(--u))); border: 1px solid var(--line); border-radius: 22px; background: radial-gradient(110% 55% at 0% 0%, oklch(0.95 0.01 286 / 0.85) 0%, oklch(1 0 0 / 0) 58%), #fff; box-shadow: 0 1px 2px oklch(0.2 0.02 286 / 0.04), 0 20px 44px -24px oklch(0.35 0.03 286 / 0.14); }
+.plan-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.plan-cubes { display: block; height: max(40px, calc(48 * var(--u))); width: auto; }
+.plan h3 { margin-top: max(14px, calc(16 * var(--u))); font-size: max(23px, calc(29 * var(--u))); font-weight: 500; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+.plan-price { margin-top: max(14px, calc(16 * var(--u))); padding-top: max(14px, calc(16 * var(--u))); border-top: 1px solid var(--line); display: grid; align-content: start; gap: 14px; }
+.plan-sum { margin-top: 6px; font-size: max(22px, calc(28 * var(--u))); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.plan-note { margin-top: 6px; color: var(--muted); font-size: max(14px, calc(15 * var(--u))); line-height: 1.45; text-wrap: pretty; }
+.plan-note b { color: var(--ink); font-weight: 500; }
+.plan-term { margin-top: 6px; font-size: max(15px, calc(16 * var(--u))); font-weight: 500; line-height: 1.3; }
+.plan-gets { margin-top: max(18px, calc(20 * var(--u))); }
+.plan-list { list-style: none; padding: 0; margin-top: 10px; display: grid; align-content: start; gap: 4px; }
+/* Card labels and list read at body size: 11px caps were too small next to 28px prices. */
+.plan .sc-label { font-size: max(13px, calc(14 * var(--u))); letter-spacing: 0.06em; }
+.plan .sc-list li { font-size: max(16px, calc(17 * var(--u))); }
+.plan-foot { margin-top: max(18px, calc(22 * var(--u))); padding-top: 16px; border-top: 1px solid var(--line); }
+.plan .sc-btn { width: 100%; }
+/* Short laptop screens: tighten the vertical rhythm so the whole section fits one screen. */
+@media (min-width: 1101px) and (max-height: 880px) {
+  #prices .head { margin-bottom: 18px; }
+  #prices .lede { margin-top: 10px; }
+  .plan { padding-top: 20px; padding-bottom: 18px; }
+  .plan-cubes { height: 34px; }
+  .plan h3 { margin-top: 12px; }
+  .plan-price { margin-top: 12px; padding-top: 12px; gap: 10px; }
+  .plan-gets { margin-top: 14px; }
+  .plan-list { margin-top: 8px; gap: 6px; }
+  .plan-foot { margin-top: 14px; padding-top: 14px; }
+}
+@media (min-width: 1101px) and (max-height: 740px) {
+  #prices .head { margin-bottom: 14px; }
+  .plan { padding-top: 16px; padding-bottom: 16px; }
+  .plan-cubes { height: 30px; }
+  .plan-gets { margin-top: 10px; }
+  .plan-foot { margin-top: 10px; padding-top: 12px; }
+}
+
+/* Work steps: numbered because the order is the content. */
+.steps-stage { position: relative; }
+/* Cubes fall from above the row, so the canvas reaches up into the heading area. */
+.steps-canvas { position: absolute; left: 0; top: -400px; width: 100%; height: calc(100% + 400px); pointer-events: none; }
+/* Step text uses the hero scale (owner, 27.11: the block read too small next to the first screen):
+   title 26u, body 20u like .hero-sub, so the section fills the screen the way the hero does. */
+.steps { position: relative; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, auto); gap: max(24px, calc(40 * var(--u))); }
+/* Subgrid rows: a two-line title in one column pushes every column's text down by the same
+   amount, so the four descriptions start on one line instead of a ragged edge. */
+.step { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: max(12px, calc(16 * var(--u))); align-content: start; }
+/* Landing spot for the cube. The SVG cube shows when WebGL is off; the shadow grows as the cube lands. */
+.step-cube { position: relative; display: block; height: max(56px, calc(72 * var(--u))); margin-bottom: 4px; }
+.step-cube svg { position: absolute; left: 0; bottom: 8px; width: max(34px, calc(40 * var(--u))); height: auto; }
+.step-cube::after { content: ""; position: absolute; left: max(-4px, calc(-4 * var(--u))); bottom: 0; width: max(44px, calc(52 * var(--u))); height: 10px; border-radius: 50%; background: radial-gradient(closest-side, rgba(95, 90, 125, 0.28), rgba(95, 90, 125, 0)); opacity: var(--land, 1); }
+.steps.cubes-ready .step-cube svg { visibility: hidden; }
+.step > :not(.step-cube) { transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--delay, 0s); }
+.steps.is-armed .step:not([data-visible]) > :not(.step-cube) { opacity: 0; transform: translateY(28px); }
+.step-num { font-size: max(32px, calc(52 * var(--u))); font-weight: 500; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+/* Titles on one line (owner, 27.11); auto columns widen to fit each title instead of equal quarters. */
+.step h3 { font-size: max(20px, calc(26 * var(--u))); line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+.step p:not(.step-num) { font-size: max(16px, calc(20 * var(--u))); line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+
+/* FAQ. */
+.faq-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 48px; }
+.faq { border-top: 1px solid var(--ink); }
+.qa { border-bottom: 1px solid var(--line); }
+.qa summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary .plus { flex: none; width: 32px; height: 32px; }
+.qa summary .plus::before, .qa summary .plus::after { width: 12px; }
+.qa p { padding: 0 56px 24px 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.qa p:not(:last-child) { padding-bottom: 10px; }
+.qa p b { color: var(--ink); font-weight: 600; }
+
+/* Closing call: the one dark block, so the last ask stands apart. */
+.final { background: var(--ink); color: var(--on-ink); }
+.final h2 { max-width: 900px; }
+.final .lede { color: #b9b9c6; }
+.final-actions { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+.final .btn { background: var(--on-ink); color: var(--ink); }
+.final a:focus-visible { outline-color: var(--on-ink); }
+.final .btn:hover { background: var(--cube-top); }
+.final .alt-link { margin-top: 0; }
+/* Founder chip next to the button: answers "who will I talk to" at the moment of writing.
+   Small and muted so it stays secondary to the call (owner's rule: photo allowed, no emphasis). */
+.who { display: flex; align-items: center; gap: 16px; margin: 0; }
+/* Round crop reads as a person, not a document; slight desaturation keeps it in the black-and-white block. */
+.who img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; filter: grayscale(.15); }
+.who figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.3; color: #b9b9c6; }
+/* Name in the block's white, role in the lede's grey: the same two-level contrast as heading and lede above. */
+.who b { font-weight: 500; color: var(--on-ink); font-size: 17px; }
+
+/* Tools: three equal cards in the price-card grey, no motion, so the reader compares them side by side. */
+.tools { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr; gap: 0 calc(24 * var(--u)); }
+/* Same surface as the service cards: the tools read as part of one offer, not a separate band. */
+.section-tools { background: var(--bg); }
+/* One sentence per line: the promise (offline, data stays local) and the proof (Excel, formulas) read as two separate claims. */
+.section-tools .head { max-width: none; }
+.section-tools .lede { max-width: none; }
+.section-tools .lede span { display: block; }
+/* Subgrid rows line up the buttons across the three cards whatever the description length. */
+.tool { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; padding: max(24px, calc(30 * var(--u))) max(22px, calc(32 * var(--u))) max(22px, calc(28 * var(--u))); border-radius: calc(20 * var(--u)); background: radial-gradient(120% 70% at 0% 0%, #efeef4 0%, rgba(239, 238, 244, 0) 60%); box-shadow: inset 0 0 0 1px rgba(226, 225, 232, 0.3); }
+.tool h3 { font-size: max(20px, calc(26 * var(--u))); line-height: 1.2; letter-spacing: -0.025em; }
+.tool > p { margin-top: calc(14 * var(--u)); color: var(--muted); font-size: max(15px, calc(16 * var(--u))); line-height: 1.5; }
+.tool-cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: calc(24 * var(--u)); padding: 12px 16px; border-radius: max(12px, calc(14 * var(--u))); background: var(--silver); color: var(--ink); font-size: max(14px, calc(15 * var(--u))); font-weight: 500; line-height: 1.25; transition: background-color 0.2s ease; }
+.tool-cta:hover { background: var(--cube-top); }
+/* Follow-up after the cards: same contacts as the hero, one step quieter. An outline button keeps the action visible but does not compete with the black hero and final buttons, which carry the main conversion.
+   One row, text at the hero mail-line size (owner, 27.11): the follow-up is a footnote to the cards, and a single row keeps the whole section on one screen. Wraps to a column on narrow screens. */
+.tools-ask { margin-top: max(24px, calc(32 * var(--u))); display: flex; flex-wrap: wrap; align-items: center; gap: 14px max(16px, calc(24 * var(--u))); }
+.tools-ask-q { margin: 0; color: var(--ink); font-size: max(13px, calc(14 * var(--u))); line-height: 1.4; }
+.btn-line { height: max(44px, calc(48 * var(--u))); padding: 0 max(22px, calc(26 * var(--u))); font-size: max(14px, calc(15 * var(--u))); background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn-line:hover { background: var(--silver); }
+.tool-arrow { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tool-files { list-style: none; padding: 16px 0 0; margin-top: 16px; border-top: 1px solid var(--silver); align-self: start; display: grid; gap: 4px; font-size: max(14px, calc(15 * var(--u))); }
+.tool-files a { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-radius: 10px; color: var(--muted); transition: color 0.2s ease; }
+.tool-files a:hover { color: var(--ink); }
+.tool-files svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tool-cta:focus-visible, .tool-files a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.foot { margin-top: clamp(72px, 9vw, 136px); padding: 32px 0 40px; border-top: 1px solid var(--line); }
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; font-size: 14px; color: var(--muted); }
+.foot-links { display: flex; gap: 24px; }
+.foot-links a { color: var(--ink); font-weight: 500; }
+.foot-links a:hover { opacity: 0.6; }
+
+@media (max-width: 1100px) {
+  .faq-wrap { grid-template-columns: 1fr; gap: 0; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .svc-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; }
+  .plans { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 16px; max-width: 640px; }
+  .tools { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 16px; }
+  .tool { grid-row: auto; grid-template-rows: none; }
+  .plan { grid-row: auto; grid-template-rows: none; }
+}
+
+/* Narrow screens: heading, scene, then the cards in normal flow. */
+@media (max-width: 900px) {
+  .section-cases { padding: calc(var(--bar-h) + 24px) 0 48px; }
+  .cases-stage { height: auto; max-width: none; padding: 0 var(--pad); display: flex; flex-direction: column; }
+  .cases-head { position: static; max-width: 640px; order: -1; }
+  .cases-canvas { position: static; width: 100%; height: auto; aspect-ratio: 760 / 690; margin: 8px 0 4px; }
+  .stats { position: static; grid-template-columns: 1fr; gap: 12px; }
+  .stat { height: auto; border-radius: 16px; padding: 22px 24px; gap: 12px; }
+  .stat-num { font-size: 40px; }
+  .stat-text { font-size: 16px; }
+}
+
+/* The inline section list needs about 1000px plus a gap to the button; below that it becomes a sheet under
+   the bar, opened by .menu-toggle (sections.js). Services sub-links stay listed
+   under their heading: touch screens have no hover. */
+@media (max-width: 1023px) {
+  .menu-toggle { display: grid; place-items: center; flex: none; width: 36px; height: 40px; margin: 0 4px 0 auto; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
+  .menu-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .menu-toggle span, .menu-toggle span::before { display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform 0.2s ease; }
+  .menu-toggle span { position: relative; transform: translateY(-3px); }
+  .menu-toggle span::before { content: ""; position: absolute; left: 0; top: 6px; }
+  .menu-open .menu-toggle span { transform: rotate(45deg); }
+  .menu-open .menu-toggle span::before { top: 0; transform: rotate(-90deg); }
+  .menu { display: none; }
+  .menu-open .menu { display: flex; position: fixed; z-index: -2; inset: 0; flex-direction: column; gap: 0; margin: 0; padding: calc(104 * var(--u) + 16px) var(--pad) 32px; overflow-y: auto; background: var(--bg); font-size: 22px; line-height: 1.2; white-space: normal; }
+  .menu-open .bar::before { opacity: 1; }
+  .menu-open body { overflow: hidden; }
+  .menu > a, .dd > a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .dd > a::after { display: none; }
+  .dd-panel, .dd.is-closed .dd-panel { position: static; padding: 0 0 8px; opacity: 1; visibility: visible; transform: none; transition: none; }
+  .dd-in { min-width: 0; padding: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--line); }
+  .dd > a { border-bottom: 0; }
+  .dd-in a { padding: 10px 0; font-size: 17px; white-space: normal; color: var(--muted); }
+  .btn-small { margin-left: 0; }
+}
+
+/* Touch screens: every tap target reaches 44px. On the inline menu the hit area grows
+   through an invisible ::before, so the bar's layout does not move. */
+@media (pointer: coarse) {
+  .menu-toggle { width: 44px; height: 44px; margin-right: 0; }
+  .tool-files a, .tool-cta { min-height: 44px; }
+  .tool-files { --file-row: 44px; }
+  /* The bar is 40px high and text links sit inline, so their visible size stays;
+     an invisible ::after grows the touch area to at least 44px. */
+  .btn-small, .alt-link, .foot-links a { position: relative; }
+  .btn-small::after, .alt-link::after, .foot-links a::after {
+    content: ""; position: absolute; inset: -14px -4px;
+  }
+  .btn-small::after { inset: -4px -2px; }
+  .logo { position: relative; }
+  .logo::after { content: ""; position: absolute; inset: -10px -2px; }
+}
+@media (pointer: coarse) and (min-width: 1024px) {
+  .menu > a, .dd > a { position: relative; }
+  .menu > a::before, .dd > a::before { content: ""; position: absolute; inset: -16px -8px; }
+}
+
+/* Under 360px (small Android phones) the bar cannot hold logo, toggle and button: the
+   button leaves the bar, the same Telegram call sits right under the heading. */
+@media (max-width: 359px) {
+  .bar .btn-small { display: none; }
+  .stat-num { font-size: 32px; }
+}
+
+/* Below desktop the bar holds only logo, menu and Telegram; mail stays in the hero and final blocks. */
+@media (max-width: 1023px) {
+}
+
+/* Hidden until the intro timeline takes over. */
+.js [data-intro], .js [data-line] { visibility: hidden; }
+
+/* Section motion. Blocks wait hidden only while scripts run; sections.js
+   (and the wrap check) mark them data-visible. */
+.reveal {
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0s);
+}
+.js .reveal:not([data-visible]) { opacity: 0; transform: translateY(28px); }
+/* Section heading drops in line by line, bottom line first, with the hero H1's
+   distance, duration, ease and step (hero.js introTimeline). */
+.drop-head .line > span { transition: transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1); }
+.drop-head .line:first-child > span { transition-delay: 0.25s; }
+.js .drop-head:not([data-visible]) .line > span { transform: translateY(-112%); }
+/* The hero H1 stands still on phones, so this heading does too and wraps freely. */
+@media (max-width: 760px) {
+  .drop-head .line, .drop-head .line > span { display: inline; overflow: visible; white-space: normal; }
+  .js .drop-head .line > span { transform: none; transition: none; }
+}
+main .btn { transition: background-color 0.2s ease, transform 0.15s ease; }
+main .btn:active { transform: scale(0.97); }
+/* Situations and questions open smoothly where the browser can animate to auto height. */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .qa::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition: block-size 0.5s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.5s allow-discrete;
+  }
+  .qa[open]::details-content { block-size: auto; }
+}
+/* Below 1024px the list is an accordion: services.js moves the card under the chosen row. */
+@media (max-width: 1023px) {
+  .svc-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .svc-card { display: block; margin: 4px 0 16px; }
+  .svc-pane[hidden] { display: none; }
+  .svc-arr { display: none; }
+  .svc-chev { display: block; }
+  .svc-it[aria-selected="true"]:not([aria-expanded="false"]) .svc-chev { transform: rotate(180deg); }
+  .svc-card.is-shut { display: none; }
+  .svc-it { scroll-margin-top: 88px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .tool-cta, .tool-files a, main .btn { transition: none; }
+  .js .reveal:not([data-visible]) { opacity: 1; transform: none; }
+  .js .drop-head .line > span { transform: none; transition: none; }
+  .qa::details-content { transition: none; }
+  .svc-it, .svc-cube, .svc-gold, .svc-arr, .svc-chev, .svc-pane, .dd-panel, .dd > a::after, .step > * { transition: none !important; }
+  .plus::before, .plus::after { transition: none; }
+}
+
+/* Phones and portrait tablets: the hero scene is cropped from the left on a tall screen and
+   would run under the copy, so the copy stacks on top and the scene fills the width below it
+   (hero.js resize uses the same query). */
+@media (max-width: 760px), (max-width: 1023px) and (orientation: portrait) {
+  /* Copy on top, the cube band (0.594 of the width, see img/still-hero.webp) under it, and the
+     Telegram button with the mail line at the bottom, as on desktop, sized to the heading
+     rather than the full width (owner, 28.11). The canvas stops at the top of the buttons
+     (--hero-cta-h: button 44 + 28 below; the mail line under it was removed 10.12), and hero.js anchors the
+     cubes to the canvas bottom. */
+  .hero { --hero-cta-h: 72px; height: auto; min-height: 0; padding-bottom: 28px; }
+  .hero-canvas { bottom: auto; height: calc(100% - var(--hero-cta-h)); }
+  .hero-copy { position: relative; top: auto; left: auto; padding: 132px var(--pad) 0; }
+  h1 { font-size: min(7.4vw, 60px); margin-bottom: 32px; }
+  .hero-sub { margin: -14px 0 28px; font-size: 17px; max-width: none; }
+  .hero-cta { position: relative; top: auto; left: auto; margin-top: calc(59.4vw + 4px); padding: 0 var(--pad); flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hero-cta .btn-main { height: 44px; padding: 0 22px; font-size: 15px; }
+}
+
+/* Phones and portrait tablets: the price cards stack, so each one is kept short enough
+   that a card and the top of the next share the screen. The cubes move up beside the
+   title instead of taking a row of their own; the type sizes stay as on desktop. */
+@media (max-width: 760px), (max-width: 1023px) and (orientation: portrait) {
+  #prices .head { margin-bottom: 20px; }
+  .plans { gap: 12px; }
+  .plan { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 20px 20px 18px; border-radius: 18px; }
+  .plan > * { grid-column: 1 / -1; }
+  .plan > .plan-top { grid-column: 2; grid-row: 1; align-self: center; }
+  .plan > h3 { grid-column: 1; grid-row: 1; align-self: center; margin-top: 0; }
+  .plan-cubes { height: 30px; }
+  .plan-price { margin-top: 14px; padding-top: 12px; gap: 10px; }
+  .plan-sum { margin-top: 4px; }
+  .plan-gets { margin-top: 14px; }
+  .plan-list { margin-top: 8px; gap: 6px; }
+  .plan-foot { margin-top: 16px; padding-top: 14px; }
+}
+
+/* Phones and portrait tablets: the tools become a sideways gallery. Three stacked cards
+   ran past two screens; side by side each one reads whole, and the next card's edge
+   shows there is more. The list bleeds to the screen edges so a card slides out of
+   view instead of being cut at the page margin; scroll-snap stops each card at the
+   margin. sections.js adds the dots under it. Tab still reaches every link: the
+   browser scrolls a focused card into view. The subtitle under the heading is hidden
+   here so the heading, a card and the dots fit one phone screen (owner, 28.11). */
+@media (max-width: 760px), (max-width: 1023px) and (orientation: portrait) {
+  .section-tools .lede { display: none; }
+  .tools { display: flex; gap: 12px; margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); overscroll-behavior-x: contain; scrollbar-width: none; }
+  .tools::-webkit-scrollbar { display: none; }
+  /* Cards share one height, so the text row takes the slack and the button and the rule
+     line up across cards, as the subgrid does on desktop. The file list keeps room for
+     four links: the card with three still puts its button level with the others. */
+  .tool { flex: 0 0 min(86%, 400px); scroll-snap-align: start; grid-template-rows: auto 1fr auto auto; padding: 22px 20px 18px; border-radius: 18px; }
+  .tool-files { grid-template-rows: repeat(4, minmax(var(--file-row, 29px), auto)); }
+  .tools-dots { display: flex; justify-content: center; margin-top: 4px; }
+  .tools-dots button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; }
+  .tools-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--silver); transition: background-color 0.2s ease, width 0.2s ease; }
+  .tools-dots button[aria-current="true"]::before { width: 20px; border-radius: 4px; background: var(--ink); }
+  .tools-dots button:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; }
+  .tools-ask { margin-top: 12px; }
+}
+.tools-dots { display: none; }
+@media (max-width: 760px), (max-width: 1023px) and (orientation: portrait) {
+  .tools-dots { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tools-dots button::before { transition: none; }
+}
+
+/* Phones: the four steps become one numbered column that fits a 390x844 screen.
+   Cube | number | title on one row, the text under the title; a thin thread joins
+   the cubes because the steps go in order. sections.js draws the thread step by step
+   (--line-k) and lands each cube before its text appears. */
+@media (max-width: 760px) {
+  #process .head { margin-bottom: 28px; }
+  .steps { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+  .step { position: relative; grid-row: auto; grid-template-rows: none; grid-template-columns: 44px 26px minmax(0, 1fr); column-gap: 10px; row-gap: 4px; align-items: baseline; }
+  .step-cube { grid-column: 1; grid-row: 1 / span 2; align-self: start; height: 44px; margin: 0; }
+  .step-num { grid-column: 2; grid-row: 1; font-size: 22px; letter-spacing: -0.02em; }
+  .step h3 { grid-column: 3; grid-row: 1; font-size: 18px; white-space: normal; }
+  .step p:not(.step-num) { grid-column: 3; grid-row: 2; font-size: 15px; line-height: 1.4; }
+  .step > :not(.step-cube) { transition: none; }
+  .step:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 50px; bottom: -18px; width: 1px; background: var(--line); transform-origin: top; transform: scaleY(var(--line-k, 1)); }
+  /* The still is drawn 88px wide further down; here it must stay inside its 44px
+     column, or it paints over the step number. */
+  .stills .step .step-cube::before { left: -10px; top: -8px; width: 64px; }
+  .step-num { position: relative; }
+}
+
+@media (max-width: 760px) {
+  .bar { top: 16px; left: 20px; right: 20px; height: 40px; }
+  .bar::before { height: 72px; }
+  .section { --bar-h: 72px; }
+  .logo { font-size: 16px; gap: 4px; }
+  .logo b { height: 32px; padding: 0 7px; }
+  .menu-open .menu { padding: 88px 20px 32px; }
+  .btn-small { height: 40px; padding: 0 12px; font-size: 13px; }
+  .hero-copy { padding-top: 84px; }
+  h1 { margin-bottom: 28px; }
+  .final .btn-main { width: 100%; height: 54px; font-size: 16px; padding: 0 20px; }
+  /* The link wraps here, so a border would run the full width: underline the words instead. */
+  .alt-link { margin-top: 14px; font-size: 15px; border-bottom: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+  /* --u is floored at 0.62px, which would leave 62px gutters on a phone. */
+  :root { --pad: 20px; }
+  .plus { width: 32px; height: 32px; }
+  .plus::before, .plus::after { width: 12px; }
+  .final .btn { width: 100%; }
+  .svc-list { margin-top: 24px; }
+  .svc-it { font-size: 17px; padding: 12px 0; gap: 16px; }
+  .svc-cube { width: 28px; height: 30px; }
+  /* The open card should fit one 390x844 screen under the bar: tighter spacing, and the
+     "what you get" tiles lose their boxes on a single column, where a box per item only
+     adds height; the gold diamond still marks each item. Type sizes stay. */
+  .svc-pane { padding: 16px 16px 14px; border-radius: 18px; }
+  .sc-sum { margin-top: 6px; line-height: 1.5; }
+  .sc-box { margin-top: 12px; padding: 10px 14px; }
+  .sc-gets { margin-top: 12px; padding: 0; }
+  .sc-box .sc-label, .sc-gets .sc-label { margin-bottom: 6px; }
+  .svc-pane h3 { font-size: 21px; line-height: 1.2; }
+  .sc-list { gap: 6px; }
+  .sc-list li, .sc-tiles span { line-height: 1.42; }
+  .sc-list b { margin-bottom: 0; }
+  .sc-tiles { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .sc-tiles li { gap: 0; padding: 0 0 0 20px; border: 0; background: none; border-radius: 0; }
+  .sc-tiles li::before { left: 0; top: 0.58em; }
+  .svc-foot { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 12px; padding-top: 12px; }
+  .sc-btn { width: 100%; height: 48px; white-space: normal; }
+  .tools, .steps { grid-template-columns: minmax(0, 1fr); }
+  .qa summary { font-size: 17px; }
+  .qa p { padding-right: 0; }
+  .final .alt-link { margin-top: 0; }
+  .foot-row { flex-direction: column; }
+}
+
+/* Phones show the steps and cases scenes as stills rendered by
+   site-checks/render-stills.mjs (430 px wide, 3x); the hero runs live and falls back
+   to its still (.hero-still) with reduced motion or on a weak device. The hero still
+   scales with width and sits on the hero bottom, as the camera does in hero.js. */
+.stills [data-intro], .stills [data-line] { visibility: visible; }
+.hero-still .hero-canvas { background: url(../img/still-hero.webp?v=1128) no-repeat left 0 bottom var(--cube-lift, 0px) / 100% auto; }
+.stills .cases-canvas { background: url(../img/still-cases.webp) no-repeat center / 100% 100%; }
+.stills .step-cube svg, .stills .step-cube::after { display: none; }
+.stills .step-cube::before { content: ""; position: absolute; left: -8px; top: -16px; bottom: 0; width: 88px; background: no-repeat center / 100% 100%; }
+.stills .step:nth-child(1) .step-cube::before { background-image: url(../img/still-step-1.webp); }
+.stills .step:nth-child(2) .step-cube::before { background-image: url(../img/still-step-2.webp); }
+.stills .step:nth-child(3) .step-cube::before { background-image: url(../img/still-step-3.webp); }
+.stills .step:nth-child(4) .step-cube::before { background-image: url(../img/still-step-4.webp); }
+
+/* "Write to us" choice of Telegram or mail: one shared box, placed by sections.js next to
+   the pressed button (fixed to the viewport, so cards and sections never clip it). */
+.contact-pop { display: none; }
+.contact-pop:not([hidden]) { display: grid; position: fixed; z-index: 50; padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 1px 2px oklch(0.2 0.02 286 / 0.06), 0 18px 40px -16px oklch(0.35 0.03 286 / 0.28); }
+.contact-pop a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px; border-radius: 10px; color: var(--ink); font-size: 16px; font-weight: 500; line-height: 1.25; text-align: left; }
+.contact-pop a + a { border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; }
+.cp-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #f2f2f6; }
+.cp-ic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cp-tx { display: flex; flex-direction: column; }
+.cp-tx small { color: var(--muted); font-size: 13px; font-weight: 400; }
+.contact-pop a:hover .cp-ic, .contact-pop a:active .cp-ic { background: #fff; }
+.contact-pop a:active, .contact-pop a:hover { background: #f2f2f6; }
+.contact-pop a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+/* Below 1024px the bar button sits before the menu toggle so the toggle keeps its place at
+   the right edge; while the hero button is on screen the bar button stays hidden but keeps
+   its space. */
+@media (max-width: 1023px) {
+  .bar .btn-small { order: 2; margin-left: auto; transition: opacity 0.25s ease, visibility 0.25s ease, background-color 0.2s ease; }
+  .bar .menu-toggle { order: 3; margin-left: 6px; }
+  .bar .btn-small.is-away { opacity: 0 !important; visibility: hidden !important; pointer-events: none; }
+  /* Every row starts folded: the chosen-row look returns only when its card is open. */
+  .svc-it[aria-expanded="false"] .svc-cube { opacity: 0.55; transform: none; filter: none; }
+  .svc-it[aria-expanded="false"] .svc-gold { opacity: 0; }
+}
+
+/* Desktop steps: four equal columns, so the space between steps is the same; titles may
+   wrap (balanced) instead of setting each column's width. */
+@media (min-width: 1101px) {
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .step h3 { white-space: normal; }
+}
+
+/* Phones: sections no longer pad their top by the bar height, which left 100-130px of empty
+   background between blocks; a menu jump still clears the bar through scroll-margin.
+   The results block fits one 390x844 screen: a smaller still, tighter figure cards. */
+@media (max-width: 760px) {
+  .section { padding-top: 40px; padding-bottom: 24px; scroll-margin-top: 56px; }
+  .section-cases { padding: 40px 0 24px; }
+  .cases-canvas { width: 58%; align-self: center; margin: 4px 0 8px; }
+  .stats { gap: 8px; }
+  .stat { padding: 16px 20px; gap: 6px; }
+  .stat-num { font-size: 36px; }
+  .stat-text { font-size: 15px; line-height: 1.35; }
+  .foot { margin-top: 0; }
+  .svc-pane .sc-label { font-size: 12px; }
+  /* Section headings step below the hero H1 (29px on a 390 phone), not above it. */
+  h2 { font-size: 28px; }
+}
+
+/* Phones: the hero fills the first screen, so the next section does not peek in under the
+   button (owner, 10.12). The button sits at the bottom; sections.js splits the spare height
+   above and below the cubes (--cube-lift). */
+@media (max-width: 760px) {
+  .hero { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+  .hero-copy { flex: 1 0 auto; }
+}
+
+/* English page: four tools sit two by two on wide screens, so no card is left alone on a row. */
+@media (min-width: 1024px) {
+  #tools .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
