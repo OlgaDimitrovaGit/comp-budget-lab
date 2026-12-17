@@ -577,14 +577,9 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
 .tool > p { margin-top: calc(14 * var(--u)); color: var(--muted); font-size: max(15px, calc(16 * var(--u))); line-height: 1.5; }
 .tool-cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: max(12px, calc(14 * var(--u))); background: var(--silver); color: var(--ink); font-size: max(14px, calc(15 * var(--u))); font-weight: 500; line-height: 1.25; transition: background-color 0.2s ease; }
 .tool-cta:hover { background: var(--cube-top); }
-/* Every card ends with the same button row: the tool and its PDF side by side, equal width,
-   so the PDF link sits in the same place on every card (owner, 17.12). A card with one
-   button gives it the whole row. */
-.tool-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: calc(20 * var(--u)); align-self: end; }
-.tool-actions > :only-child { grid-column: 1 / -1; }
-/* The PDF is the second step after the tool: an outline of the same button, one level quieter. */
-.tool-cta-pdf { background: transparent; box-shadow: inset 0 0 0 1px var(--silver); }
-.tool-cta-pdf:hover { background: var(--silver); }
+/* The button sits at the bottom of every card, below the file list, so it lines up across cards
+   whatever the text length; PDFs are lines in the file list, as on the Russian site (owner, 17.12). */
+.tool-actions { display: grid; margin-top: calc(20 * var(--u)); align-self: end; }
 /* Follow-up after the cards: same contacts as the hero, one step quieter. An outline button keeps the action visible but does not compete with the black hero and final buttons, which carry the main conversion.
    One row, text at the hero mail-line size (owner, 27.11): the follow-up is a footnote to the cards, and a single row keeps the whole section on one screen. Wraps to a column on narrow screens. */
 .tools-ask { margin-top: max(24px, calc(32 * var(--u))); display: flex; flex-wrap: wrap; align-items: center; gap: 14px max(16px, calc(24 * var(--u))); }
@@ -789,7 +784,7 @@ main .btn:active { transform: scale(0.97); }
   /* Files wrap side by side instead of one per line: the card loses three rows of height and
      still fits one phone screen with the second button. */
   .tool-files { display: flex; flex-wrap: wrap; gap: 0 14px; padding-top: 10px; margin-top: 12px; }
-  .tool-actions { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
+  .tool-actions { margin-top: 14px; }
   .tools-dots { display: flex; justify-content: center; margin-top: 4px; }
   .tools-dots button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; }
   .tools-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--silver); transition: background-color 0.2s ease, width 0.2s ease; }
@@ -945,6 +940,6 @@ main .btn:active { transform: scale(0.97); }
 
 /* English page: four tools sit two by two on wide screens, so no card is left alone on a row. */
 @media (min-width: 1024px) {
-  .section-tools .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .section-tools .tool:nth-child(-n+2) { margin-bottom: calc(24 * var(--u)); }
+  #tools .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #tools .tool:nth-child(-n+2) { margin-bottom: calc(24 * var(--u)); }
 }
