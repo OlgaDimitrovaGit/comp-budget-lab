@@ -661,7 +661,6 @@ function Dashboard() {
       </details>
 
       <section className="mt-8 space-y-2 rounded-md border border-border bg-card px-4 py-3 text-sm">
-        <p><b>Need it on your company's data?</b> I can adapt the tool to your grades, hiring history, contribution rules and payroll target. Terms on request: <a className="link" href="https://www.linkedin.com/in/olga-dimitrova-04311742a/" target="_blank" rel="noopener noreferrer">message me on LinkedIn</a>.</p>
         <p className="text-muted-foreground">New free C&amp;B tools go out first in my newsletter, <a className="link" href="https://www.linkedin.com/newsletters/compensation-budget-lab-7516123221679611904/" target="_blank" rel="noopener noreferrer">Compensation Budget Lab</a>.</p>
       </section>
 
