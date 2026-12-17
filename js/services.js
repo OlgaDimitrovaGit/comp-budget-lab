@@ -86,9 +86,10 @@
     });
   });
 
-  // Narrow screens start with every row folded, so all six situations fit one screen;
-  // a tap, the menu or the #budget-2027 link opens one.
-  function relayout() { place(); setOpen(!narrow.matches); }
+  // Narrow screens start with the chosen situation open, as on desktop: folded, the four rows
+  // left the section shorter than a phone screen with the dark block showing under it (owner, 17.12).
+  // A second tap on the open row folds it.
+  function relayout() { place(); setOpen(true); }
   if (narrow.addEventListener) narrow.addEventListener('change', relayout);
   relayout();
 
