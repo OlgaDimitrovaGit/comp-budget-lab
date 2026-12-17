@@ -908,6 +908,11 @@ main .btn:active { transform: scale(0.97); }
   /* Every row starts folded: the chosen-row look returns only when its card is open. */
   .svc-it[aria-expanded="false"] .svc-cube { opacity: 0.55; transform: none; filter: none; }
   .svc-it[aria-expanded="false"] .svc-gold { opacity: 0; }
+  /* Folded, the list is shorter than a phone screen and the dark block below showed under it:
+     the section takes the screen height under the bar, the rows get more air (owner, 17.12). */
+  .svc:has(.svc-card.is-shut) { min-height: calc(100svh - 56px); justify-content: flex-start; }
+  .svc:has(.svc-card.is-shut) .svc-it { padding: 18px 0; font-size: 18px; }
+  .svc:has(.svc-card.is-shut) .svc-cube { width: 34px; height: 36px; }
 }
 
 /* Desktop steps: four equal columns, so the space between steps is the same; titles may
