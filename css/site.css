@@ -564,19 +564,27 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
 .who b { font-weight: 500; color: var(--on-ink); font-size: 17px; }
 
 /* Tools: three equal cards in the price-card grey, no motion, so the reader compares them side by side. */
-.tools { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr; gap: 0 calc(24 * var(--u)); }
+.tools { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; grid-auto-rows: auto auto 1fr auto; gap: 0 calc(24 * var(--u)); }
 /* Same surface as the service cards: the tools read as part of one offer, not a separate band. */
 .section-tools { background: var(--bg); }
 /* One sentence per line: the promise (offline, data stays local) and the proof (Excel, formulas) read as two separate claims. */
 .section-tools .head { max-width: none; }
 .section-tools .lede { max-width: none; }
 .section-tools .lede span { display: block; }
-/* Subgrid rows line up the buttons across the three cards whatever the description length. */
+/* Subgrid rows line up the buttons across the cards whatever the description length: title, text, files (takes the slack), buttons at the bottom. */
 .tool { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; padding: max(24px, calc(30 * var(--u))) max(22px, calc(32 * var(--u))) max(22px, calc(28 * var(--u))); border-radius: calc(20 * var(--u)); background: radial-gradient(120% 70% at 0% 0%, #efeef4 0%, rgba(239, 238, 244, 0) 60%); box-shadow: inset 0 0 0 1px rgba(226, 225, 232, 0.3); }
 .tool h3 { font-size: max(20px, calc(26 * var(--u))); line-height: 1.2; letter-spacing: -0.025em; }
 .tool > p { margin-top: calc(14 * var(--u)); color: var(--muted); font-size: max(15px, calc(16 * var(--u))); line-height: 1.5; }
-.tool-cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: calc(24 * var(--u)); padding: 12px 16px; border-radius: max(12px, calc(14 * var(--u))); background: var(--silver); color: var(--ink); font-size: max(14px, calc(15 * var(--u))); font-weight: 500; line-height: 1.25; transition: background-color 0.2s ease; }
+.tool-cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: max(12px, calc(14 * var(--u))); background: var(--silver); color: var(--ink); font-size: max(14px, calc(15 * var(--u))); font-weight: 500; line-height: 1.25; transition: background-color 0.2s ease; }
 .tool-cta:hover { background: var(--cube-top); }
+/* Every card ends with the same button row: the tool and its PDF side by side, equal width,
+   so the PDF link sits in the same place on every card (owner, 17.12). A card with one
+   button gives it the whole row. */
+.tool-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: calc(20 * var(--u)); align-self: end; }
+.tool-actions > :only-child { grid-column: 1 / -1; }
+/* The PDF is the second step after the tool: an outline of the same button, one level quieter. */
+.tool-cta-pdf { background: transparent; box-shadow: inset 0 0 0 1px var(--silver); }
+.tool-cta-pdf:hover { background: var(--silver); }
 /* Follow-up after the cards: same contacts as the hero, one step quieter. An outline button keeps the action visible but does not compete with the black hero and final buttons, which carry the main conversion.
    One row, text at the hero mail-line size (owner, 27.11): the follow-up is a footnote to the cards, and a single row keeps the whole section on one screen. Wraps to a column on narrow screens. */
 .tools-ask { margin-top: max(24px, calc(32 * var(--u))); display: flex; flex-wrap: wrap; align-items: center; gap: 14px max(16px, calc(24 * var(--u))); }
@@ -585,6 +593,7 @@ details[open] > summary .plus::after { transform: translate(-50%, -50%) rotate(0
 .btn-line:hover { background: var(--silver); }
 .tool-arrow { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tool-files { list-style: none; padding: 16px 0 0; margin-top: 16px; border-top: 1px solid var(--silver); align-self: start; display: grid; gap: 4px; font-size: max(14px, calc(15 * var(--u))); }
+.tool-files:empty { padding: 0; margin: 0; border: 0; }
 .tool-files a { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-radius: 10px; color: var(--muted); transition: color 0.2s ease; }
 .tool-files a:hover { color: var(--ink); }
 .tool-files svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -774,11 +783,13 @@ main .btn:active { transform: scale(0.97); }
   .section-tools .lede { display: none; }
   .tools { display: flex; gap: 12px; margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); overscroll-behavior-x: contain; scrollbar-width: none; }
   .tools::-webkit-scrollbar { display: none; }
-  /* Cards share one height, so the text row takes the slack and the button and the rule
-     line up across cards, as the subgrid does on desktop. The file list keeps room for
-     four links: the card with three still puts its button level with the others. */
-  .tool { flex: 0 0 min(86%, 400px); scroll-snap-align: start; grid-template-rows: auto 1fr auto auto; padding: 22px 20px 18px; border-radius: 18px; }
-  .tool-files { grid-template-rows: repeat(4, minmax(var(--file-row, 29px), auto)); }
+  /* Cards share one height: the file row takes the slack, so the buttons line up at the
+     bottom of every card, as the subgrid does on desktop. */
+  .tool { flex: 0 0 min(86%, 400px); scroll-snap-align: start; grid-template-rows: auto auto 1fr auto; padding: 22px 20px 18px; border-radius: 18px; }
+  /* Files wrap side by side instead of one per line: the card loses three rows of height and
+     still fits one phone screen with the second button. */
+  .tool-files { display: flex; flex-wrap: wrap; gap: 0 14px; padding-top: 10px; margin-top: 12px; }
+  .tool-actions { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
   .tools-dots { display: flex; justify-content: center; margin-top: 4px; }
   .tools-dots button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; }
   .tools-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--silver); transition: background-color 0.2s ease, width 0.2s ease; }
@@ -934,5 +945,6 @@ main .btn:active { transform: scale(0.97); }
 
 /* English page: four tools sit two by two on wide screens, so no card is left alone on a row. */
 @media (min-width: 1024px) {
-  #tools .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-tools .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-tools .tool:nth-child(-n+2) { margin-bottom: calc(24 * var(--u)); }
 }
