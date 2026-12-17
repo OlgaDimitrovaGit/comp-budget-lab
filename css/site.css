@@ -778,12 +778,11 @@ main .btn:active { transform: scale(0.97); }
   .section-tools .lede { display: none; }
   .tools { display: flex; gap: 12px; margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); overscroll-behavior-x: contain; scrollbar-width: none; }
   .tools::-webkit-scrollbar { display: none; }
-  /* Cards share one height: the file row takes the slack, so the buttons line up at the
-     bottom of every card, as the subgrid does on desktop. */
-  .tool { flex: 0 0 min(86%, 400px); scroll-snap-align: start; grid-template-rows: auto auto 1fr auto; padding: 22px 20px 18px; border-radius: 18px; }
-  /* Files wrap side by side instead of one per line: the card loses three rows of height and
-     still fits one phone screen with the second button. */
-  .tool-files { display: flex; flex-wrap: wrap; gap: 0 14px; padding-top: 10px; margin-top: 12px; }
+  /* Cards share one height and the text row takes the slack, so the grey rule, the file
+     links under it and the button sit at the same height on every card (owner, 17.12).
+     Every tool lists four files, one per line. */
+  .tool { flex: 0 0 min(86%, 400px); scroll-snap-align: start; grid-template-rows: auto 1fr auto auto; padding: 22px 20px 18px; border-radius: 18px; }
+  .tool-files { grid-template-rows: repeat(4, minmax(var(--file-row, 29px), auto)); padding-top: 10px; margin-top: 12px; gap: 0; }
   .tool-actions { margin-top: 14px; }
   .tools-dots { display: flex; justify-content: center; margin-top: 4px; }
   .tools-dots button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; }
