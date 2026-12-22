@@ -10,7 +10,12 @@ if (live.matches) {
   if (document.readyState === 'complete') load(); else addEventListener('load', load, { once: true });
 }
 
-// Phones: a card shows the tool and its question; the demo result and the files open on tap.
+// Wide screens: the bar stays on top. It is see-through at the very top, where the hero cubes fly behind it.
+const atTop = () => document.documentElement.classList.toggle('at-top', scrollY < 4);
+addEventListener('scroll', atTop, { passive: true });
+atTop();
+
+// A card shows the question (on wide screens also the main figure); the rest opens on "Details".
 // Without this script the cards stay fully open.
 document.documentElement.classList.add('folds');
 for (const button of document.querySelectorAll('.more')) {

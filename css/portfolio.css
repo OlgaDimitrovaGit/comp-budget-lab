@@ -32,12 +32,23 @@ h2 { font-size: clamp(32px, 3.6vw, 56px); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Header */
-.bar { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: center; padding: 24px var(--side) 28px; }
+.bar { position: relative; z-index: 4; }
 .name { font-weight: 600; }
-.cap { grid-column: 1; color: var(--muted); text-wrap: pretty; }
-.nav { grid-column: 2; grid-row: 1 / 3; display: flex; gap: 28px; align-items: center; }
+.cap { position: relative; z-index: 3; color: var(--muted); text-wrap: pretty; }
+.nav { display: flex; gap: 28px; align-items: center; }
 .nav a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
 .nav a:not(.btn):hover { color: var(--ink); }
+
+/* Wide screens: the name and the links stay on top of every section. */
+@media (min-width: 761px) {
+  html { scroll-padding-top: 64px; }
+  .bar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; height: 64px; padding: 0 var(--side); background: var(--bg); transition: background .15s; }
+  .bar::after { content: ""; position: absolute; left: var(--side); right: var(--side); bottom: 0; height: 1px; background: var(--line); }
+  .at-top .bar { background: none; }
+  .at-top .bar::after { display: none; }
+  .bar .btn { min-height: 44px; }
+  .cap { padding: 0 var(--side) 16px; }
+}
 
 /* First screen */
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) min(480px, 28vw); gap: clamp(72px, 7.6vw, 130px); padding: 32px var(--side) 104px; }
@@ -63,29 +74,73 @@ h1 { font-size: clamp(46px, 5.5vw, 88px); max-width: 9em; margin: -.16em 0 0 -.0
 
 /* Tools */
 .tools { padding: 24px var(--side) 0; }
-.head { display: grid; gap: 16px; margin-bottom: 40px; }
-.head p { max-width: 720px; font-size: var(--lead); color: var(--muted); text-wrap: pretty; }
+.head { display: grid; gap: 8px; margin-bottom: 20px; }
+.head p { font-size: var(--lead); color: var(--muted); text-wrap: pretty; }
 .cards { display: grid; gap: 20px; }
-.card { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; }
-.about { display: flex; flex-direction: column; padding: 40px 48px 32px; }
+.card { display: grid; background: #fff; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; }
 .about h3 { font-size: var(--text); font-weight: 500; line-height: 1.4; color: var(--muted); }
-.ask { margin-top: 10px; font-size: clamp(26px, 2.35vw, 36px); font-weight: 500; line-height: 1.14; letter-spacing: -.03em; text-wrap: balance; }
-.does { margin-top: 16px; max-width: 560px; text-wrap: pretty; }
-.about .btn { align-self: flex-start; margin: 28px 0 20px; }
-.files { display: flex; flex-wrap: wrap; column-gap: 24px; margin-top: auto; border-top: 1px solid var(--line); padding-top: 10px; }
+.ask { text-wrap: balance; }
+.does { max-width: 560px; text-wrap: pretty; }
+.files { display: flex; flex-wrap: wrap; border-top: 1px solid var(--line); }
 .files a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
 .files a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .files svg { flex: none; width: 18px; height: 18px; fill: none; stroke: #6b6b7b; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.result { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 380px; padding: 40px 44px; background: var(--panel); overflow: hidden; }
-.result img { position: absolute; right: -28px; top: -44px; width: 300px; }
-.figure { position: relative; font-size: clamp(48px, 5vw, 76px); font-weight: 500; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
-.what { position: relative; margin-top: 14px; max-width: 340px; text-wrap: pretty; }
-.demo { position: relative; margin-top: 8px; font-size: var(--small); color: var(--muted); }
+.result img { position: absolute; }
+.figure { position: relative; font-weight: 500; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.what { position: relative; }
+.demo { position: relative; font-size: var(--small); color: var(--muted); }
 .also { margin-top: 28px; max-width: 760px; color: var(--muted); text-wrap: pretty; }
 .also b { font-weight: 500; color: var(--ink); }
 
-/* Phones only: the card toggle, the CV icon, the privacy line under the cards. */
+/* Hidden unless a screen size asks for them: the card toggle, the CV icon, the privacy line under the cards. */
 .more, .narrow { display: none; }
+
+/* Wide screens: two cards in a row. A card shows the question, one figure and the button;
+   what the tool does, the rest of the result and the files open on "Details". */
+@media (min-width: 761px) {
+  /* The first screen is as tall as the window, so the tools never show below it. 128px is the bar and the two lines under it. */
+  .hero { min-height: calc(100svh - 128px); align-content: center; padding-bottom: 72px; }
+  .tools { padding-top: 40px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; }
+  .head { gap: 14px; margin-bottom: 32px; }
+  .head p { max-width: 720px; }
+  .card { position: relative; grid-template-columns: auto 1fr; padding: 32px; }
+  .about { display: contents; }
+  .about > *, .result { grid-column: 1 / -1; }
+  .about h3 { padding-right: 120px; }
+  .ask { min-height: 2.4em; margin-top: 10px; padding-right: 104px; font-size: 28px; font-weight: 500; line-height: 1.2; letter-spacing: -.03em; }
+  .result { order: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 28px; align-items: center; min-height: 160px; margin-top: 24px; padding: 20px 24px; border-radius: 18px; background: var(--panel); }
+  .result img { right: -6px; top: -14px; width: 150px; }
+  .figure { grid-row: 1 / 3; font-size: 56px; }
+  .what { align-self: end; }
+  .demo { align-self: start; margin-top: 4px; }
+  .about .btn { order: 2; grid-column: 1; margin-top: 24px; }
+  .more { order: 2; grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; margin: 24px 0 0 24px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; }
+  .more svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: rotate .2s; }
+  .more:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+  .open .more svg { rotate: 180deg; }
+  .does { order: 3; margin-top: 24px; }
+  .files { order: 4; column-gap: 28px; margin-top: 16px; padding-top: 10px; }
+  .files a { white-space: nowrap; }
+  .folds .card:not(.open) :is(.does, .rest, .files) { display: none; }
+  html:not(.folds) .more { display: none; }
+}
+
+/* Small laptops: the figure goes above its text. */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .card { padding: 28px; }
+  .ask { font-size: 26px; padding-right: 84px; }
+  .result { grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 190px; }
+  .result img { width: 130px; }
+  .figure { grid-row: auto; margin-bottom: 10px; font-size: 48px; }
+}
+
+/* Tablets and narrow windows: one card in a row. */
+@media (min-width: 761px) and (max-width: 1199px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .ask { min-height: 0; }
+  .result { min-height: 136px; }
+}
 
 /* Contact */
 .contact { display: grid; gap: 18px; padding: 112px var(--side) 104px; }
@@ -96,7 +151,6 @@ h1 { font-size: clamp(46px, 5.5vw, 88px); max-width: 9em; margin: -.16em 0 0 -.0
 .result p { text-wrap: balance; }
 
 @media (min-width: 761px) and (max-width: 1100px) {
-  .bar { column-gap: 24px; }
   .nav { gap: 18px; }
   .cap { text-wrap: balance; }
   .copy { gap: 24px; }
@@ -107,9 +161,6 @@ h1 { font-size: clamp(46px, 5.5vw, 88px); max-width: 9em; margin: -.16em 0 0 -.0
   h1 { font-size: 42px; }
   .sub { font-size: 17px; }
   .copy { gap: 18px; }
-  .about { padding: 32px 32px 24px; }
-  .result { padding: 32px 28px; }
-  .result img { width: 240px; }
 }
 
 /* Phones. Sizes: 32 headings and figures, 20 tool names, 16 text, 14 the question on a card.
@@ -117,11 +168,12 @@ h1 { font-size: clamp(46px, 5.5vw, 88px); max-width: 9em; margin: -.16em 0 0 -.0
 @media (max-width: 760px) {
   :root { --side: 20px; --small: 16px; --text: 16px; --lead: 16px; --big: 32px; --photo: min(100vw - 212px, 200px); }
   /* ::before spans the header and the hero, so together they are one screen tall and the next heading stays below it. */
-  .page { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-  .page::before { content: ""; grid-area: 1 / 1 / 3 / 2; height: 100svh; }
+  .page { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
+  .page::before { content: ""; grid-area: 1 / 1 / 4 / 2; height: 100svh; }
   main { display: contents; }
   .bar { grid-area: 1 / 1; }
-  .hero { grid-area: 2 / 1; }
+  .cap { grid-area: 2 / 1; }
+  .hero { grid-area: 3 / 1; }
   .wide, .sub span + span { display: none; }
   .narrow { display: inline; }
 
@@ -132,7 +184,7 @@ h1 { font-size: clamp(46px, 5.5vw, 88px); max-width: 9em; margin: -.16em 0 0 -.0
   .nav a.to-tools, .nav .btn { display: none; }
   .nav a:not(.btn, .to-tools) { gap: 8px; padding: 0 16px 0 18px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); font-weight: 500; }
   .nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .cap { margin-top: 28px; }
+  .cap { padding: 28px var(--side) 0; }
   .name { min-height: max(var(--photo), 122px); }
   .hero { position: static; display: flex; padding: 24px var(--side) 32px; }
   .frame { position: absolute; top: 16px; right: var(--side); width: var(--photo); aspect-ratio: 1; }
@@ -189,7 +241,7 @@ h1 { font-size: clamp(46px, 5.5vw, 88px); max-width: 9em; margin: -.16em 0 0 -.0
 
 @media (max-width: 350px) {
   .cap br { display: none; }
-  .cap { margin-top: 18px; }
+  .cap { padding-top: 18px; }
   .hero { padding: 14px var(--side) 20px; }
   .copy { gap: 10px; }
   .about h3, .ask { padding-right: 40px; text-wrap: balance; }
@@ -199,7 +251,7 @@ h1 { font-size: clamp(46px, 5.5vw, 88px); max-width: 9em; margin: -.16em 0 0 -.0
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
+  .btn, .bar { transition: none; }
   .more svg { transition: none; }
   .stage .cube { display: block; }
   #cubes { display: none; }
