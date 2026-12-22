@@ -129,8 +129,7 @@ def build(out_path):
     st.title = "Settings"
     st["A1"] = "Model settings"
     st["A1"].font = TITLE
-    st["A2"] = ("Payroll budget plan vs actual. Synthetic data, illustration of method. "
-                "Comp Budget Lab.")
+    st["A2"] = ("Payroll budget plan vs actual. Synthetic data, illustration of method.")
     st["A2"].font = MUTED
     st["A4"] = "Only the green cells are meant to be edited. Everything else recalculates."
     st["A4"].font = MUTED
@@ -270,7 +269,7 @@ def build(out_path):
             "whether a department's monthly gaps accumulate or cancel out over the year.",
     }
     for col, text in notes.items():
-        ws.cell(row=HDR, column=col).comment = Comment(text, "Comp Budget Lab", height=140, width=340)
+        ws.cell(row=HDR, column=col).comment = Comment(text, "Olga Dimitrova", height=140, width=340)
 
     by_key = {(r["department"], int(r["month_no"])): r for r in rows}
     first_data = HDR + 1
