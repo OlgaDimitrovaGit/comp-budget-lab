@@ -32,7 +32,7 @@ for (const link of document.querySelectorAll('a[href="#tools"]')) {
   });
 }
 
-// A card shows the question (on wide screens also the main figure); the rest opens on "Details".
+// Phones: a card shows the question, the rest opens on "Details". Wide screens show everything.
 // Without this script the cards stay fully open.
 document.documentElement.classList.add('folds');
 for (const button of document.querySelectorAll('.more')) {

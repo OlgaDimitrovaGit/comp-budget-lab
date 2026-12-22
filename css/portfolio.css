@@ -96,51 +96,82 @@ h1 { font-size: clamp(46px, 5.5vw, 88px); max-width: 9em; margin: -.16em 0 0 -.0
 /* Hidden unless a screen size asks for them: the card toggle, the CV icon, the privacy line under the cards. */
 .more, .narrow { display: none; }
 
-/* Wide screens: two cards in a row. A card shows the question, one figure and the button;
-   what the tool does, the rest of the result and the files open on "Details". */
+/* Wide screens: same cards as on the Russian page, everything open. The figures stay on phones only, behind "Details". */
 @media (min-width: 761px) {
   /* The first screen is as tall as the window, so the tools never show below it. 128px is the bar and the two lines under it. */
   .hero { min-height: calc(100svh - 128px); align-content: center; padding-bottom: 72px; }
   .tools { padding-top: 40px; }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; }
   .head { gap: 14px; margin-bottom: 32px; }
-  .head p { max-width: 720px; }
-  .card { position: relative; grid-template-columns: auto 1fr; padding: 32px; }
-  .about { display: contents; }
-  .about > *, .result { grid-column: 1 / -1; }
-  .about h3 { padding-right: 120px; }
-  .ask { min-height: 2.4em; margin-top: 10px; padding-right: 104px; font-size: 28px; font-weight: 500; line-height: 1.2; letter-spacing: -.03em; }
-  .result { order: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 28px; align-items: center; min-height: 160px; margin-top: 24px; padding: 20px 24px; border-radius: 18px; background: var(--panel); }
-  .result img { right: -6px; top: -14px; width: 150px; }
-  .figure { grid-row: 1 / 3; font-size: 56px; }
-  .what { align-self: end; }
-  .demo { align-self: start; margin-top: 4px; }
-  .about .btn { order: 2; grid-column: 1; margin-top: 24px; }
-  .more { order: 2; grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; margin: 24px 0 0 24px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; }
-  .more svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: rotate .2s; }
-  .more:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
-  .open .more svg { rotate: 180deg; }
-  .does { order: 3; margin-top: 24px; }
-  .files { order: 4; column-gap: 28px; margin-top: 16px; padding-top: 10px; }
-  .files a { white-space: nowrap; }
-  .folds .card:not(.open) :is(.does, .rest, .files) { display: none; }
-  html:not(.folds) .more { display: none; }
+  .head p { font-size: 18px; }
+  .card { position: relative; align-content: start; justify-items: start; padding: 28px; }
+  .about, .result { display: contents; }
+  .result p, .more { display: none; }
+  .result img { right: -6px; top: -14px; width: 108px; }
+  .about h3 { padding-right: 90px; font-size: 15px; }
+  .ask { font-size: 26px; font-weight: 500; line-height: 1.2; letter-spacing: -.03em; }
+  .does { margin-top: 14px; font-size: 15px; color: var(--muted); }
+  .files { justify-self: stretch; }
+  .files a { gap: 10px; font-size: 15px; white-space: nowrap; }
 }
 
-/* Small laptops: the figure goes above its text. */
+/* Two cards in a row share their rows (name, question, text, button, files), so every part starts on one level. */
+@media (min-width: 1024px) {
+  /* The first screen and the tools each fit one window from about 650px tall; portrait and headline follow the window height. */
+  .hero { grid-template-columns: minmax(0, 1fr) clamp(240px, (100svh - 236px) * .8, min(480px, 28vw)); padding-top: clamp(14px, 100svh - 650px, 32px); padding-bottom: 76px; }
+  h1 { font-size: clamp(46px, min(5.5vw, 10.5svh), 88px); }
+  .tools h2 { font-size: clamp(44px, 3.6vw, 56px); }
+  .head { gap: 18px; margin-bottom: 48px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(10, auto); gap: 0 24px; }
+  .card { grid-row: span 5; grid-template-rows: subgrid; }
+  .card:nth-child(n + 3) { margin-top: 24px; }
+  .ask { margin-top: 36px; }
+  .does { margin-top: 18px; }
+  .about .btn { align-self: end; margin-top: 32px; }
+  .files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; column-gap: 16px; margin-top: 32px; padding-top: 16px; }
+  .files a { min-height: 40px; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .cards { column-gap: 14px; }
+  .card { padding: 22px; }
+  .card:nth-child(n + 3) { margin-top: 14px; }
+  .ask { font-size: 24px; }
+}
+/* Computer: all four tools side by side, files in one column. */
+@media (min-width: 1200px) {
+  /* The section and the footer share one window. The space above the heading, between the blocks and below them
+     is always equal; --air is the part a taller window gives to the inside of the cards. */
+  .tools { --air: clamp(0px, (100svh - 725px) / 9, 24px); display: flex; flex-direction: column; justify-content: space-evenly; gap: 16px; min-height: calc(100svh - 108px); padding-block: 12px; }
+  .tools h2 { font-size: clamp(36px, min(3vw, 5.6svh), 52px); }
+  .head { gap: 8px; margin: 0; }
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: 16px; }
+  .card { padding: calc(20px + var(--air)) 24px calc(12px + var(--air) / 2); }
+  .card:nth-child(n + 3) { margin-top: 0; }
+  .result img { top: -12px; width: 82px; }
+  .about h3 { padding-right: 64px; }
+  .ask { margin-top: calc(14px + var(--air)); font-size: clamp(20px, 1.5vw, 24px); }
+  .does { margin-top: calc(10px + var(--air) / 2); }
+  .about .btn { min-height: 44px; margin-top: calc(16px + var(--air)); }
+  .files { grid-template-columns: minmax(0, 1fr); margin-top: calc(16px + var(--air)); padding-top: 10px; }
+  .files a { min-height: 29px; }
+  .also { max-width: none; margin: 0; font-size: 14px; }
+  .also b { display: block; }
+}
 @media (min-width: 1200px) and (max-width: 1439px) {
-  .card { padding: 28px; }
-  .ask { font-size: 26px; padding-right: 84px; }
-  .result { grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 190px; }
-  .result img { width: 130px; }
-  .figure { grid-row: auto; margin-bottom: 10px; font-size: 48px; }
+  .head p { max-width: none; font-size: clamp(16px, 1.32vw, 18px); }
+  .cards { column-gap: 12px; }
+  .card { padding-inline: 18px; }
+  .about h3 { padding-right: 48px; font-size: 14px; letter-spacing: -.01em; }
+  .result img { width: 80px; }
+  .does { font-size: 14px; text-wrap: balance; }
 }
 
-/* Tablets and narrow windows: one card in a row. */
-@media (min-width: 761px) and (max-width: 1199px) {
-  .cards { grid-template-columns: minmax(0, 1fr); }
-  .ask { min-height: 0; }
-  .result { min-height: 136px; }
+/* Tablets and narrow windows: one card in a row, the files to the right of the text. */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .card { grid-template-columns: minmax(0, 1fr) 230px; grid-template-rows: auto auto auto 1fr; column-gap: 32px; }
+  .about > :not(.files) { grid-column: 1; }
+  .ask { margin-top: 12px; }
+  .about .btn { align-self: start; margin-top: 24px; }
+  .files { display: block; grid-area: 1 / 2 / 5 / 3; margin-top: 72px; padding-top: 10px; }
 }
 
 /* Contact */
@@ -150,6 +181,12 @@ h1 { font-size: clamp(46px, 5.5vw, 88px); max-width: 9em; margin: -.16em 0 0 -.0
 .foot { padding: 22px var(--side) 28px; border-top: 1px solid var(--line); font-size: var(--small); color: var(--muted); }
 .foot a { display: inline-block; padding: 13px 0; text-underline-offset: 3px; }
 .result p { text-wrap: balance; }
+@media (min-width: 1200px) {
+  /* "Message me" and the CV stay in the fixed bar, the mail address is in the footer: no second contact block here. */
+  .contact { display: none; }
+  .foot { display: flex; align-items: center; min-height: 44px; margin-inline: var(--side); padding: 0; }
+  .foot a { padding: 6px 0; }
+}
 
 @media (min-width: 761px) and (max-width: 1100px) {
   .nav { gap: 18px; }
@@ -261,4 +298,8 @@ h1 { font-size: clamp(46px, 5.5vw, 88px); max-width: 9em; margin: -.16em 0 0 -.0
   .cube { animation: arrive .9s cubic-bezier(.2, .8, .3, 1) backwards; }
   .cube-2 { animation-delay: .12s; } .cube-3 { animation-delay: .24s; } .cube-4 { animation-delay: .36s; }
   @keyframes arrive { from { transform: translateX(110vw) rotate(70deg); } }
+}
+/* Below this width the contact block is on the page and already has the mail address. */
+@media (max-width: 1199px) {
+  .foot .wide { display: none; }
 }
