@@ -9,3 +9,13 @@ function load() {
 if (live.matches) {
   if (document.readyState === 'complete') load(); else addEventListener('load', load, { once: true });
 }
+
+// Phones: a card shows the tool and its question; the demo result and the files open on tap.
+// Without this script the cards stay fully open.
+document.documentElement.classList.add('folds');
+for (const button of document.querySelectorAll('.more')) {
+  button.addEventListener('click', () => {
+    const open = button.closest('.card').classList.toggle('open');
+    button.setAttribute('aria-expanded', String(open));
+  });
+}
