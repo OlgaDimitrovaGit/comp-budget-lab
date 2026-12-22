@@ -5,115 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fafafa">
-<title>Comp Budget Lab: C&amp;B tools</title>
-<meta name="description" content="Free C&amp;B tools that run in your browser, each with an Excel model.">
-<meta property="og:title" content="Comp Budget Lab: C&amp;B tools">
-<meta property="og:description" content="Free C&amp;B tools that run in your browser, each with an Excel model.">
+<title>Olga Dimitrova: C&amp;B tools</title>
+<meta name="description" content="C&amp;B tools that run in your browser, each with an Excel model.">
+<meta property="og:title" content="Olga Dimitrova: C&amp;B tools">
+<meta property="og:description" content="C&amp;B tools that run in your browser, each with an Excel model.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://olgadimitrovagit.github.io/comp-budget-lab/tools/">
+<meta property="og:image" content="https://olgadimitrovagit.github.io/comp-budget-lab/img/portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../vendor/inter/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 29 10 16 17 3 10z' fill='%23c4c5d5'/%3E%3Cpath d='M3 10 16 17v12L3 22z' fill='%238f8fa3'/%3E%3Cpath d='M29 10 16 17v12l13-7z' fill='%23000'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../css/site.css?v=en7">
-<style>
-  /* Tools-only page: the shared site styles, with a plain header and the cards stacked in one column. */
-  .page-bar { display: flex; align-items: center; padding: 28px var(--pad) 0; max-width: 1440px; margin: 0 auto; }
-  .page-bar .logo { font-size: 21px; gap: 6px; }
-  .page-bar .logo b { height: 40px; padding: 0 9px; }
-  .section-tools { min-height: 0; padding: clamp(40px, 6vw, 72px) 0 0; }
-  .section-tools .wrap { max-width: 880px; }
-  .section-tools .head { margin-bottom: clamp(24px, 3vw, 40px); }
-  .tools-one { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .tools-one .tool { grid-row: auto; grid-template-rows: none; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "h files" "p files" "cta files"; column-gap: 32px; padding: 28px 32px; border-radius: 20px; }
-  .tools-one .tool h3 { grid-area: h; font-size: 24px; }
-  .tools-one .tool > p { grid-area: p; margin-top: 10px; font-size: 16px; }
-  .tools-one .tool-files { grid-area: files; margin-top: 0; padding: 0 0 0 24px; border-top: 0; border-left: 1px solid var(--silver); align-self: start; font-size: 15px; }
-  .tools-one .tool-actions { grid-area: cta; margin-top: 20px; align-self: end; justify-self: start; min-width: 240px; }
-  /* The site turns the tools into a sideways gallery on phones and hides the subtitle; here they stay stacked and the subtitle stays. */
-  @media (max-width: 760px), (max-width: 1023px) and (orientation: portrait) {
-    .section-tools .lede { display: block; font-size: 16px; }
-    .tools-one { margin: 0; padding: 0; overflow: visible; scroll-snap-type: none; }
-  }
-  @media (max-width: 760px) {
-    .page-bar { padding-top: 20px; }
-    .section-tools { padding-top: 32px; }
-    .tools-one .tool { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h" "p" "files" "cta"; padding: 20px 18px 16px; border-radius: 18px; }
-    .tools-one .tool h3 { font-size: 21px; }
-    .tools-one .tool-files { padding: 8px 0 0; margin-top: 14px; border-left: 0; border-top: 1px solid var(--silver); gap: 0; }
-    .tools-one .tool-actions { margin-top: 12px; justify-self: stretch; min-width: 0; }
-  }
-</style>
+<link rel="stylesheet" href="../css/portfolio.css?v=9">
+<noscript><style>.stage .cube { display: block; } #cubes { display: none; }</style></noscript>
+<script type="module" src="../js/portfolio.js?v=1" onerror="document.documentElement.classList.add('stills')"></script>
 </head>
 <body>
-<header class="page-bar">
-  <a class="logo" href="https://www.linkedin.com/in/olga-dimitrova-04311742a/" target="_blank" rel="noopener" aria-label="Comp Budget Lab, Olga Dimitrova on LinkedIn">
-    <span>Comp Budget</span><b>Lab</b>
-  </a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-xls" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></symbol><symbol id="i-csv" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></symbol><symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol></svg>
+<div class="page">
+<header class="bar">
+  <p class="name">Olga Dimitrova</p>
+  <p class="cap">Payroll budgeting, compensation and HR analytics. 16 years in telecoms and IT. <br>Looking for a remote or hybrid role. Open to relocation.</p>
+  <nav class="nav" aria-label="Page">
+    <a class="to-tools" href="#tools">Tools</a>
+    <a href="Olga-Dimitrova-CV.pdf" target="_blank" rel="noopener">CV</a>
+    <a class="btn" href="https://www.linkedin.com/in/olga-dimitrova-04311742a/" target="_blank" rel="noopener">Message me</a>
+  </nav>
 </header>
-
 <main>
-<section class="section section-tools" aria-labelledby="tools-title">
-  <div class="wrap">
-    <div class="head">
-      <h1 class="tools-h1" id="tools-title">Cost pay decisions before they are signed off</h1>
-      <p class="lede">Four tools for salary reviews, open roles, payroll budgets and the pay gap. They run in your browser, even offline, and your data stays on your computer. Each comes with an Excel model with live formulas, so you can check every number. Try them on the demo data, then load your own.</p>
+<section class="hero">
+  <div class="copy">
+    <h1>I turn pay decisions into tools that show the cost</h1>
+    <p class="sub"><span>Tools for salary reviews, open roles, payroll budgets and the pay gap.</span> <span>They run in your browser, even offline, and your data stays on your computer.</span></p>
+    <div class="cta">
+      <a class="btn" href="#tools">See the tools</a>
+      <a class="btn line" href="https://www.linkedin.com/in/olga-dimitrova-04311742a/" target="_blank" rel="noopener">Message me on LinkedIn</a>
     </div>
-    <ul class="tools tools-one">
-      <li class="tool reveal">
-        <h3>Pay gap: cost to close</h3>
-        <p>The unexplained pay gap under the EU directive: minimum compliance or full equalisation.</p>
-        <ul class="tool-files">
-          <li><a href="../pay-gap-calculator/pay-gap-model.xlsx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>Excel model</a></li>
-          <li><a href="../pay-gap-calculator/sample.csv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Sample data</a></li>
-          <li><a href="../pay-gap-calculator/first-report-data-map.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>Data map, PDF</a></li>
-          <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7538151214832873473/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Read the article</a></li>
-        </ul>
-        <div class="tool-actions"><a class="tool-cta" href="../pay-gap-calculator/" target="_blank" rel="noopener">Open the calculator<svg class="tool-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+  </div>
+  <div class="frame stage">
+    <img class="portrait" src="../img/portfolio/portrait.webp" alt="Olga Dimitrova" width="800" height="800" fetchpriority="high">
+    <img class="cube cube-1" src="../img/portfolio/cube-1.webp" alt="" width="600" height="600">
+    <img class="cube cube-2" src="../img/portfolio/cube-2.webp" alt="" width="600" height="600">
+    <img class="cube cube-3" src="../img/portfolio/cube-3.webp" alt="" width="600" height="600">
+    <img class="cube cube-4" src="../img/portfolio/cube-4.webp" alt="" width="600" height="600">
+  </div>
+  <canvas id="cubes" aria-hidden="true"></canvas>
+</section>
+
+<section class="tools" id="tools">
+  <div class="head">
+    <h2>Tools I built</h2>
+    <p>Each comes with an Excel model with live formulas, so you can check every number. Try them on the demo data, then load your own.</p>
+  </div>
+  <ul class="cards">
+      <li class="card">
+        <div class="about">
+          <h3 id="t-gap">Pay gap: cost to close</h3>
+          <p class="ask">What will it cost to close the unexplained pay gap?</p>
+          <p class="does">The unexplained pay gap under the EU directive: minimum compliance or full equalisation.</p>
+          <a class="btn" href="../pay-gap-calculator/" target="_blank" rel="noopener" aria-describedby="t-gap">Open the calculator</a>
+          <ul class="files" aria-label="Files: Pay gap: cost to close">
+            <li><a href="../pay-gap-calculator/pay-gap-model.xlsx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-xls"/></svg>Excel model</a></li>
+            <li><a href="../pay-gap-calculator/sample.csv" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-csv"/></svg>Sample data</a></li>
+            <li><a href="files/first-report-data-map.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pdf"/></svg>Data map, PDF</a></li>
+          </ul>
+        </div>
+        <div class="result">
+          <img src="../img/portfolio/cube-4.webp" alt="" width="600" height="600" loading="lazy">
+          <p class="figure">€148K</p>
+          <p class="what">a year is the minimum: it brings unexplained gaps above 5% down to 5%. Full equalisation costs €396K.</p>
+          <p class="demo">Demo data: 212 employees</p>
+        </div>
       </li>
-      <li class="tool reveal">
-        <h3>Salary review</h3>
-        <p>Merit matrix and the review&#8217;s impact on labour cost.</p>
-        <ul class="tool-files">
-          <li><a href="../merit-matrix-calculator/merit-model.xlsx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>Excel model</a></li>
-          <li><a href="../merit-matrix-calculator/sample-employees.csv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Sample employees</a></li>
-          <li><a href="../merit-matrix-calculator/sample-salary-ranges.csv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Sample pay ranges</a></li>
-          <li><a href="../materials/salary-review-2027-carousel.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>Review 2027, PDF</a></li>
-        </ul>
-        <div class="tool-actions"><a class="tool-cta" href="../merit-matrix-calculator/" target="_blank" rel="noopener">Open the calculator<svg class="tool-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+      <li class="card">
+        <div class="about">
+          <h3 id="t-review">Salary review</h3>
+          <p class="ask">How much will the salary review add to labour cost?</p>
+          <p class="does">Merit matrix and the review’s impact on labour cost.</p>
+          <a class="btn" href="../merit-matrix-calculator/" target="_blank" rel="noopener" aria-describedby="t-review">Open the calculator</a>
+          <ul class="files" aria-label="Files: Salary review">
+            <li><a href="../merit-matrix-calculator/merit-model.xlsx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-xls"/></svg>Excel model</a></li>
+            <li><a href="../merit-matrix-calculator/sample-employees.csv" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-csv"/></svg>Sample employees</a></li>
+            <li><a href="../merit-matrix-calculator/sample-salary-ranges.csv" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-csv"/></svg>Sample ranges</a></li>
+            <li><a href="../materials/salary-review-2027-carousel.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pdf"/></svg>Review 2027, PDF</a></li>
+          </ul>
+        </div>
+        <div class="result">
+          <img src="../img/portfolio/cube-2.webp" alt="" width="600" height="600" loading="lazy">
+          <p class="figure">€1.12M</p>
+          <p class="what">a year is what the review adds to labour cost. With an April start, €0.84M of it falls in 2027.</p>
+          <p class="demo">Demo data: 212 employees</p>
+        </div>
       </li>
-      <li class="tool reveal">
-        <h3>Vacancy calendar</h3>
-        <p>What open roles cost, and which start dates to defer to meet the payroll target.</p>
-        <ul class="tool-files">
-          <li><a href="../vacancy-calendar/vacancy-calendar-model.xlsx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>Excel model</a></li>
-          <li><a href="../vacancy-calendar/sample-positions.csv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Sample roles</a></li>
-          <li><a href="../vacancy-calendar/sample-hiring-history.csv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Sample hiring history</a></li>
-          <li><a href="../vacancy-calendar/method.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>How it works</a></li>
-        </ul>
-        <div class="tool-actions"><a class="tool-cta" href="../vacancy-calendar/" target="_blank" rel="noopener">Open the calendar<svg class="tool-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+      <li class="card">
+        <div class="about">
+          <h3 id="t-vacancy">Vacancy calendar</h3>
+          <p class="ask">Which hires should start later to keep payroll on target?</p>
+          <p class="does">What open roles cost, and which start dates to defer to meet the payroll target.</p>
+          <a class="btn" href="../vacancy-calendar/" target="_blank" rel="noopener" aria-describedby="t-vacancy">Open the calendar</a>
+          <ul class="files" aria-label="Files: Vacancy calendar">
+            <li><a href="../vacancy-calendar/vacancy-calendar-model.xlsx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-xls"/></svg>Excel model</a></li>
+            <li><a href="../vacancy-calendar/sample-positions.csv" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-csv"/></svg>Sample roles</a></li>
+            <li><a href="../vacancy-calendar/sample-hiring-history.csv" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-csv"/></svg>Hiring history</a></li>
+            <li><a href="../vacancy-calendar/method.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-read"/></svg>How it works</a></li>
+          </ul>
+        </div>
+        <div class="result">
+          <img src="../img/portfolio/cube-3.webp" alt="" width="600" height="600" loading="lazy">
+          <p class="figure">€2.37M</p>
+          <p class="what">is how far 2027 payroll will exceed its €137.30M target if no start dates are deferred.</p>
+          <p class="demo">Demo data: about 1,700 employees, 240 open roles</p>
+        </div>
       </li>
-      <li class="tool reveal">
-        <h3>Payroll budget vs actual</h3>
-        <p>An early-warning dashboard: where payroll spend departs from budget, and by how much.</p>
-        <ul class="tool-files">
-          <li><a href="../budget-plan-fact/budget-plan-fact-model.xlsx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>Excel model</a></li>
-          <li><a href="../budget-plan-fact/sample.csv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Sample data</a></li>
-          <li><a href="../guides/dashboard-over-excel.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>Dashboard guide, PDF</a></li>
-          <li><a href="../materials/carousel-payroll-budget-monitor.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>Carousel, PDF</a></li>
-        </ul>
-        <div class="tool-actions"><a class="tool-cta" href="../budget-plan-fact/" target="_blank" rel="noopener">Open the dashboard<svg class="tool-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+      <li class="card">
+        <div class="about">
+          <h3 id="t-budget">Payroll budget vs actual</h3>
+          <p class="ask">Where will payroll go over budget, and by how much?</p>
+          <p class="does">An early-warning dashboard: where payroll spend departs from budget, and by how much.</p>
+          <a class="btn" href="../budget-plan-fact/" target="_blank" rel="noopener" aria-describedby="t-budget">Open the dashboard</a>
+          <ul class="files" aria-label="Files: Payroll budget vs actual">
+            <li><a href="../budget-plan-fact/budget-plan-fact-model.xlsx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-xls"/></svg>Excel model</a></li>
+            <li><a href="../budget-plan-fact/sample.csv" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-csv"/></svg>Sample data</a></li>
+            <li><a href="files/dashboard-over-excel.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pdf"/></svg>Dashboard guide, PDF</a></li>
+            <li><a href="files/payroll-budget-monitor.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pdf"/></svg>Carousel, PDF</a></li>
+          </ul>
+        </div>
+        <div class="result">
+          <img src="../img/portfolio/cube-1.webp" alt="" width="600" height="600" loading="lazy">
+          <p class="figure">+3.3%</p>
+          <p class="what">is the forecast overspend for the year. The alert threshold is 3%, so this one needs a closer look.</p>
+          <p class="demo">Demo data: seven departments</p>
+        </div>
       </li>
-    </ul>
+  </ul>
+  <p class="also"><b>Also: hiring data from three sources, joined.</b> A Python script that joins manager requests, ATS and HR system exports and gives the median time to start by grade. The vacancy calendar uses these figures.</p>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Get in touch</h2>
+  <p>Looking for a remote or hybrid role. Open to relocation.</p>
+  <div class="cta">
+    <a class="btn" href="https://www.linkedin.com/in/olga-dimitrova-04311742a/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+    <a class="btn line" href="mailto:dovdov1984@gmail.com">dovdov1984@gmail.com</a>
+    <a class="btn line" href="Olga-Dimitrova-CV.pdf" target="_blank" rel="noopener">CV, PDF</a>
   </div>
 </section>
 </main>
-
 <footer class="foot">
-  <div class="wrap foot-row">
-    <p>Comp Budget Lab, Olga Dimitrova. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Demo data in the tools is synthetic.</p>
-    <nav class="foot-links" aria-label="Contact">
-      <a href="https://www.linkedin.com/in/olga-dimitrova-04311742a/" target="_blank" rel="noopener">LinkedIn</a>
-    </nav>
-  </div>
+  <p>Olga Dimitrova. Tools and files: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Demo data in the tools is synthetic.</p>
 </footer>
+</div>
 </body>
 </html>
