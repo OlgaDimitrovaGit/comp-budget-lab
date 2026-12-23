@@ -27,26 +27,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def _find_paygap():
     """Locate the first artefact's data, which this dataset is built on top of.
 
-    Two layouts have to work. In the published repository each artefact has a
-    folder of its own, so the data sits at <repo>/pay-gap-calculator/build/excel.
-    In the working tree the dashboard may be a separate project, and it sits
-    further up. The published layout is checked first: a reader who clones the
-    repository must be able to reproduce the CSV, and silently falling back to a
-    path that only exists on one machine would make "reproducible" untrue.
+    Each artefact has a folder of its own, so the data sits at
+    <repo>/pay-gap-calculator/build/excel.
     """
-    candidates = [
-        os.path.normpath(os.path.join(
-            HERE, "..", "..", "pay-gap-calculator", "build", "excel")),
-        os.path.normpath(os.path.join(
-            HERE, "..", "..", "..", "PROJECT-pay-gap-calculator",
-            "pay-gap-calculator", "build", "excel")),
-    ]
-    for path in candidates:
-        if os.path.exists(os.path.join(path, "demo-data.csv")):
-            return path
-    raise SystemExit(
-        "demo-data.csv not found. Looked in:\n  "
-        + "\n  ".join(candidates))
+    path = os.path.normpath(os.path.join(
+        HERE, "..", "..", "pay-gap-calculator", "build", "excel"))
+    if os.path.exists(os.path.join(path, "demo-data.csv")):
+        return path
+    raise SystemExit("demo-data.csv not found. Looked in:\n  " + path)
 
 
 PAYGAP = _find_paygap()
