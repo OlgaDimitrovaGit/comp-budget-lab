@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>How the pay data anonymiser works, step by step</title>
+<meta name="description" content="How the tool anonymises pay data: codes instead of names, a check for small groups, excluding recognisable employees and putting names back into the file from the AI tool.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f6f2; --card: #ffffff; --ink: #1d1f22; --muted: #5d636b;
+    --line: #dddad2; --accent: #1f5f8b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171a; --card: #1e2125; --ink: #ecebe7; --muted: #a3a9b1;
+      --line: #33373d; --accent: #7fb6dd;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px; }
+  .back { font-size: 15px; margin: 0 0 24px; }
+  a { color: var(--accent); }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 16px; }
+  h2 { font-size: 21px; line-height: 1.3; margin: 36px 0 10px; }
+  p, ul, ol { margin: 0 0 14px; }
+  li { margin-bottom: 4px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
+  code {
+    font: 14px/1.4 ui-monospace, Consolas, monospace;
+    background: var(--card); border: 1px solid var(--line); border-radius: 4px;
+    padding: 1px 4px;
+  }
+  pre {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px; overflow-x: auto; margin: 0 0 14px;
+  }
+  pre code { border: 0; padding: 0; background: none; }
+  .table { overflow-x: auto; margin: 0 0 16px; }
+  table {
+    border-collapse: collapse; background: var(--card); font-size: 15px;
+    font-variant-numeric: tabular-nums; min-width: 100%;
+  }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  footer {
+    max-width: 760px; margin: 0 auto; padding: 16px 20px 40px;
+    border-top: 1px solid var(--line); color: var(--muted); font-size: 14px;
+  }
+  footer a { color: inherit; }
+  @media (max-width: 480px) {
+    h1 { font-size: 25px; }
+    h2 { font-size: 19px; }
+    table { font-size: 13px; }
+    th, td { padding: 6px 7px; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="./">Open the tool</a> · <a href="../tools/">All tools</a></p>
+<h1>How the pay data anonymiser works, step by step</h1>
+<p>You want an AI tool to work on a pay table without showing it who earns what. It is common to delete the name column and stop there. But a company has one Chief Financial Officer, and anyone can read that salary without a name next to it. So the tool does two things: it replaces names with codes and checks who can still be recognised.</p>
+<p>We'll follow two employees from the example through every step. The page itself has five steps, because it shows steps 3 and 4 below as one.</p>
+<ul>
+<li><strong>Mark Collins:</strong> Sales Executive, grade 9, Madrid, born 1970-08-17, hired 2019-05-16. Base salary 41,000 EUR.</li>
+<li><strong>Daniel Price:</strong> Chief Financial Officer, grade 18, Madrid, born 1972-01-14, hired 2024-03-08. Base salary 153,000 EUR.</li>
+</ul>
+<p>The example has 37 employees with a total base salary of 1,869,000 EUR a year. All the data is simulated.</p>
+<hr>
+<h2>How it is built</h2>
+<p>The tool is one HTML page with a JavaScript script inside. There is no server: your browser reads and changes the file on your own computer. I developed the method myself and wrote the code with Claude Code. The tool runs on ordinary rules and has no AI inside.</p>
+<p>The page's code blocks it from connecting to the internet. You can check this: open your browser's developer tools (F12), go to the Network tab and load a file. You will see no requests to the internet. The page also works offline.</p>
+<hr>
+<h2>Step 1. Read the file</h2>
+<p>You load a CSV. The script works out what separates the columns (a semicolon, a comma or a tab) and picks the encoding. If you save the file from Excel, choose the CSV UTF-8 type: accented letters in names will then read correctly. The script treats the first row as the header.</p>
+<p><strong>Remove totals and subtotals before you load the file.</strong> The script treats every row as an employee, including a "Total" row. That row would go into the file for the AI tool, which may then count the same amounts twice. It would also stay in the table after the names come back.</p>
+<h2>Step 2. Work out what each column holds</h2>
+<p>The script looks at the header first. If it says "Full name" or "Employee", the column holds names. If the header doesn't help, the script looks at the values: when more than half of them look like email addresses, it is an email column. If the script marks a column of names as Other, rename its header to "Full name" and load the table again.</p>
+<p>The tool suggests an action for every column. This is what happens to Mark's row:</p>
+<div class="table"><table>
+<thead><tr><th>Column</th><th>Before</th><th>After</th></tr></thead>
+<tbody>
+<tr><td>Employee ID</td><td>E10207</td><td>removed</td></tr>
+<tr><td>Full name</td><td>Mark Collins</td><td>EMP-48213</td></tr>
+<tr><td>Date of birth</td><td>1970-08-17</td><td>55+</td></tr>
+<tr><td>Hire date</td><td>2019-05-16</td><td>2019</td></tr>
+<tr><td>Department, job title, grade, location</td><td>Sales, Sales Executive, 9, Madrid</td><td>unchanged</td></tr>
+<tr><td>Base salary</td><td>41,000</td><td>41,000</td></tr>
+<tr><td>Email</td><td>mcollins@company.example</td><td>removed</td></tr>
+</tbody></table></div>
+<p>The tool never changes an amount. You can only keep a pay column or remove it, because with altered salaries the AI tool would get payroll costs wrong.</p>
+<p>Comments may contain names, so the tool suggests removing that column. If you keep it, you'll see a warning.</p>
+<p>Each code belongs to a name and an employee ID together. The example has two people called Lucas Hughes. Their IDs differ, so their codes differ too. This also works for two people with the same name in the same job. The tool removes the ID column by default, so it doesn't reach the AI tool.</p>
+<p>If one employee has two IDs, for example because they hold two contracts, they get two codes. The amounts stay right, but don't use that file for headcount or average pay per person.</p>
+<p>If there is no ID column, or an ID is missing for one of the people who share a name, the tool warns you and lists those names. Check them: give different people different IDs, give one employee the same ID in every row, and load the table again.</p>
+<p>The numbers in the codes are random and differ from table to table, so nobody can use them to work out a person's place in your list. Mark will have a different code when you try the example. Codes stay the same while the table is loaded, even if you go back and change the settings.</p>
+<h2>Step 3. Find who can be recognised without a name</h2>
+<p>For each employee, the script joins everything that could identify them: department, job title, grade, location, gender, age band and hire year. Then it counts how many rows share that combination. In Excel you would use CONCAT and COUNTIF. If fewer than three rows share it, the person can be recognised. The limit is always three rows.</p>
+<p>At the start, all 37 people in the example can be recognised, because every combination is unique. The script tries simplifying each column, either by removing it or by grouping rare values as "Other". It picks the change that leaves the fewest recognisable people, then repeats.</p>
+<div class="table"><table>
+<thead><tr><th>Change</th><th>Recognisable employees left</th></tr></thead>
+<tbody>
+<tr><td>None</td><td>37</td></tr>
+<tr><td>Remove hire date</td><td>33</td></tr>
+<tr><td>Remove date of birth</td><td>25</td></tr>
+<tr><td>Remove location</td><td>19</td></tr>
+<tr><td>Remove gender</td><td>9</td></tr>
+</tbody></table></div>
+<p>Mark is now one of several grade 9 Sales Executives. Daniel still stands out, because there is only one Chief Financial Officer. You decide which columns to remove. If you need location for the analysis, keep it. More people will then be recognisable.</p>
+<h2>Step 4. Exclude recognisable employees</h2>
+<p>One button takes the remaining nine out of the file. They are Daniel, other managers and people in rare roles. The tool keeps their rows and puts them back in the last step.</p>
+<p>The totals change. Base salaries in the file now add up to 1,195,500 EUR instead of 1,869,000, because the nine excluded employees account for 673,500. So don't calculate total payroll for the company from this file until the rows are back. Also tell the AI tool that some employees are missing.</p>
+<h2>Step 5. Download the file and the key</h2>
+<p>There are two files. The <strong>anonymised file</strong> goes to an AI tool your company has approved for personal data. The <strong>key</strong> stays with you. It records that code EMP-48213 is Mark Collins, employee ID E10207, and it holds the nine excluded rows.</p>
+<p>The page doesn't save anything. Once you close the tab, you need the key file to put the names back, so download it straight away.</p>
+<h2>Step 6. Put back the names and the excluded rows</h2>
+<p>Say the AI tool worked out base salaries after a 5% and a 10% increase and added two columns. Save its answer as CSV and load it into the page. The script finds the codes, replaces them with names, adds the employee ID next to each name and puts the excluded rows at the end:</p>
+<div class="table"><table>
+<thead><tr><th>Full name</th><th>Employee ID</th><th>Base salary</th><th>Base salary, +5%</th><th>Base salary, +10%</th></tr></thead>
+<tbody>
+<tr><td>Mark Collins</td><td>E10207</td><td>41,000</td><td>43,050</td><td>45,100</td></tr>
+<tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+<tr><td>Daniel Price</td><td>E10312</td><td>153,000</td><td></td><td></td></tr>
+</tbody></table></div>
+<p>Daniel's new columns are empty, because the AI tool never saw that row. Filter the blanks and calculate those rows with your own formula, since a CSV holds finished numbers and no formulas. Then you can work out the company total.</p>
+<p>The script matches columns by their headers, so ask the AI tool not to rename them or change the codes. Every table has its own codes. If you load the key from another table, the tool won't find the codes in it. It will tell you so and won't give you a file, because a salary could end up next to the wrong name.</p>
+<p>Other columns you removed in step 2 don't come back. If you need them, copy them from your own table by employee ID, not by name. That way people with the same name don't get mixed up.</p>
+<hr>
+<h2>How I check that it all adds up</h2>
+<p>After every change, a separate script opens the page in a browser and goes through the whole process: it loads the example, excludes rows, adds calculated columns and puts the names back. It checks that:</p>
+<ul>
+<li>the anonymised file has no names, employee IDs, email addresses or phone numbers;</li>
+<li>base salaries and bonuses match the original;</li>
+<li>28 rows plus 9 excluded make 37 again, with nobody lost or counted twice;</li>
+<li>every name comes back to its own salary and employee ID;</li>
+<li>people with the same name in the same job get different codes and get their own salaries back;</li>
+<li>the tool gives no file if the key comes from another table;</li>
+<li>the page never connects to the internet;</li>
+<li>a file with 4,000 rows goes through.</li>
+</ul>
+<hr>
+<h2>What the tool doesn't do</h2>
+<ul>
+<li><strong>It doesn't read XLSX.</strong> Save the sheet as CSV in Excel.</li>
+<li><strong>It doesn't check the amounts themselves.</strong> If colleagues know that only the Chief Financial Officer earns 153,000 EUR, the salary gives the row away. If someone like that is not in a small group, delete their row before you load the file.</li>
+<li><strong>It can't tell apart people with the same name if they have no employee ID.</strong> Without IDs, both people called Lucas Hughes get one code. The tool warns you about this.</li>
+<li><strong>It doesn't shuffle the rows.</strong> They stay in the same order. If your list is alphabetical, sort it another way first, for example by salary.</li>
+<li><strong>It doesn't check the AI tool's maths.</strong> Recalculate the numbers in Excel.</li>
+<li><strong>It doesn't take the file outside GDPR.</strong> The law calls this pseudonymised data. Your company holds the key, so for your company it is still personal data. Your company's rules decide where the file can go.</li>
+</ul>
+</main>
+<footer>
+  Olga Dimitrova · <a href="https://www.linkedin.com/in/olga-dimitrova-04311742a/">LinkedIn</a> ·
+  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+  Example data is simulated.
+</footer>
+</body>
+</html>
