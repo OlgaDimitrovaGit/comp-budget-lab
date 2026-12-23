@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fafafa">
 <title>Olga Dimitrova: C&amp;B tools</title>
-<meta name="description" content="C&amp;B tools that run in your browser, each with an Excel model.">
+<meta name="description" content="C&amp;B tools for salary reviews, open roles, payroll budgets and the pay gap.">
 <meta property="og:title" content="Olga Dimitrova: C&amp;B tools">
-<meta property="og:description" content="C&amp;B tools that run in your browser, each with an Excel model.">
+<meta property="og:description" content="C&amp;B tools for salary reviews, open roles, payroll budgets and the pay gap.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://olgadimitrovagit.github.io/comp-budget-lab/tools/">
 <meta property="og:image" content="https://olgadimitrovagit.github.io/comp-budget-lab/img/portfolio/og.png">
@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../vendor/inter/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 29 10 16 17 3 10z' fill='%23c4c5d5'/%3E%3Cpath d='M3 10 16 17v12L3 22z' fill='%238f8fa3'/%3E%3Cpath d='M29 10 16 17v12l13-7z' fill='%23000'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../css/portfolio.css?v=21">
+<link rel="stylesheet" href="../css/portfolio.css?v=22">
 <noscript><style>.stage .cube { display: block; } #cubes { display: none; }</style></noscript>
-<script type="module" src="../js/portfolio.js?v=6" onerror="document.documentElement.classList.add('stills')"></script>
+<script type="module" src="../js/portfolio.js?v=7" onerror="document.documentElement.classList.add('stills')"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-xls" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></symbol><symbol id="i-csv" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></symbol><symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol></svg>
@@ -143,7 +143,57 @@
         </div>
       </li>
   </ul>
-  <p class="also"><b>Also: hiring data from three sources, joined.</b> A Python script that joins manager requests, ATS and HR system exports and gives the median time to start by grade. The vacancy calendar uses these figures.</p>
+  <p class="also"><b>Also: data preparation.</b> <a href="#prep">Anonymise pay data for AI&nbsp;tools, or&nbsp;join hiring exports</a></p>
+</section>
+
+<section class="tools prep" id="prep">
+  <div class="head">
+    <h2>Data preparation</h2>
+    <p>For the step before the analysis: hide who is&nbsp;who in&nbsp;a&nbsp;pay table, or&nbsp;join hiring exports that&nbsp;don’t match.</p>
+  </div>
+  <ul class="cards">
+      <li class="card">
+        <div class="about">
+          <h3 id="t-anon">Pay data anonymiser</h3>
+          <p class="ask">How can I use an&nbsp;AI&nbsp;tool on&nbsp;pay data without showing who earns what?</p>
+          <p class="does">Replaces names with codes, shows who can still be recognised without a&nbsp;name, and&nbsp;puts the&nbsp;names back into the&nbsp;AI&nbsp;tool’s file.</p>
+          <a class="btn" href="../salary-anonymizer/" target="_blank" rel="noopener" aria-describedby="t-anon">Open the anonymiser</a>
+          <button class="more" type="button" aria-expanded="false" aria-describedby="t-anon">Details<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="files" aria-label="Files: Pay data anonymiser">
+            <li><a href="../salary-anonymizer/sample-payroll-export.csv" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-csv"/></svg>Sample data</a></li>
+            <li><a href="../salary-anonymizer/method.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-read"/></svg>How it works</a></li>
+            <li><a href="files/pay-data-for-ai.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pdf"/></svg>Pay data guide, PDF</a></li>
+          </ul>
+        </div>
+        <div class="result">
+          <img src="../img/portfolio/cube-2.webp" alt="" width="600" height="600" loading="lazy">
+          <p class="figure">37 to 9</p>
+          <p class="what">is how far the suggested steps cut the number of people who can be recognised without a&nbsp;name.<span class="rest"> You can leave those nine out of the file.</span></p>
+          <p class="demo">Demo data: 37 employees</p>
+        </div>
+      </li>
+      <li class="card">
+        <div class="about">
+          <h3 id="t-hiring">Hiring data merge</h3>
+          <p class="ask">How long does it take from posting a&nbsp;job to&nbsp;the&nbsp;first day at&nbsp;work?</p>
+          <p class="does">A Python script that joins manager requests, ATS and&nbsp;HR system exports and&nbsp;gives the&nbsp;median time to&nbsp;start by&nbsp;grade. You can load the merged file into&nbsp;the&nbsp;vacancy calendar.</p>
+          <a class="btn" href="files/hiring-exports-merge.zip" download aria-describedby="t-hiring">Download the script</a>
+          <button class="more" type="button" aria-expanded="false" aria-describedby="t-hiring">Details<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="files" aria-label="Files: Hiring data merge">
+            <li><a href="../hiring-exports-merge/demo/requests.csv" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-csv"/></svg>Sample requests</a></li>
+            <li><a href="../hiring-exports-merge/demo/ats.csv" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-csv"/></svg>Sample ATS export</a></li>
+            <li><a href="../hiring-exports-merge/demo/hris.csv" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-csv"/></svg>Sample HR export</a></li>
+            <li><a href="../hiring-exports-merge/demo/merged.csv" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-csv"/></svg>Merged result</a></li>
+          </ul>
+        </div>
+        <div class="result">
+          <img src="../img/portfolio/cube-4.webp" alt="" width="600" height="600" loading="lazy">
+          <p class="figure">68 days</p>
+          <p class="what">is the median time from posting to the first day at grade 4.<span class="rest"> At grade 5 it is 108&nbsp;days.</span></p>
+          <p class="demo">Demo data: 40 requests, 34 filled roles</p>
+        </div>
+      </li>
+  </ul>
 </section>
 
 <section class="contact" id="contact">

@@ -13,7 +13,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-#tools:focus { outline: none; } /* focused by script after the jump, not a control */
+#tools:focus, #prep:focus { outline: none; } /* focused by script after the jump, not a control */
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--text)/1.5 Inter, "Inter Fallback", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
@@ -92,6 +92,8 @@ h1 { font-size: clamp(46px, 5.5vw, 88px); max-width: 9em; margin: -.16em 0 0 -.0
 .demo { position: relative; font-size: var(--small); color: var(--muted); }
 .also { margin-top: 28px; max-width: 760px; color: var(--muted); text-wrap: pretty; }
 .also b { font-weight: 500; color: var(--ink); }
+.also a { text-underline-offset: 3px; }
+.also a:hover { color: var(--ink); }
 
 /* Hidden unless a screen size asks for them: the card toggle, the CV icon, the privacy line under the cards. */
 .more, .narrow { display: none; }
@@ -138,9 +140,9 @@ h1 { font-size: clamp(46px, 5.5vw, 88px); max-width: 9em; margin: -.16em 0 0 -.0
 }
 /* Computer: all four tools side by side, files in one column. */
 @media (min-width: 1200px) {
-  /* The section and the footer share one window. The space above the heading, between the blocks and below them
+  /* The section fills the window under the fixed bar. The space above the heading, between the blocks and below them
      is always equal; --air is the part a taller window gives to the inside of the cards. */
-  .tools { --air: clamp(0px, (100svh - 725px) / 9, 24px); display: flex; flex-direction: column; justify-content: space-evenly; gap: 16px; min-height: calc(100svh - 108px); padding-block: 12px; }
+  .tools { --air: clamp(0px, (100svh - 725px) / 9, 24px); display: flex; flex-direction: column; justify-content: space-evenly; gap: 16px; min-height: calc(100svh - 64px); padding-block: 12px; }
   .tools h2 { font-size: clamp(36px, min(3vw, 5.6svh), 52px); }
   .head { gap: 8px; margin: 0; }
   .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: 16px; }
@@ -155,6 +157,10 @@ h1 { font-size: clamp(46px, 5.5vw, 88px); max-width: 9em; margin: -.16em 0 0 -.0
   .files a { min-height: 29px; }
   .also { max-width: none; margin: 0; font-size: 14px; }
   .also b { display: block; }
+  /* Data preparation: two wide cards, as tall as their text. */
+  .prep { min-height: 0; gap: 28px; padding-block: 48px 56px; }
+  .prep .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prep .files { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1200px) and (max-width: 1439px) {
   .head p { max-width: none; font-size: clamp(16px, 1.32vw, 18px); }
@@ -247,6 +253,8 @@ h1 { font-size: clamp(46px, 5.5vw, 88px); max-width: 9em; margin: -.16em 0 0 -.0
   .head h2 { margin-bottom: 10px; }
   .head p { order: 1; margin-top: 20px; }
   .also { order: 2; margin-top: 16px; }
+  .also a { display: block; padding: 10px 0; }
+  .prep { padding-top: 40px; }
   .cards { gap: calc(8px + var(--air)); }
   .card { position: relative; grid-template-columns: auto 1fr; column-gap: 8px; padding: calc(11px + var(--air)) 16px calc(2px + var(--air)); border-radius: 22px; }
   .about, .result { display: contents; }

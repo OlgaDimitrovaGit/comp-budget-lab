@@ -1,0 +1,38 @@
+﻿Employee ID,Full name,Date of birth,Gender,Department,Job title,Grade,Location,Hire date,"Base salary, EUR","Annual bonus, EUR",Email,Manager comment
+E10207,Mark Collins,1970-08-17,M,Sales,Sales Executive,9,Madrid,2019-05-16,41000,8000,mcollins@company.example,
+E10214,Peter Ward,1976-04-18,M,Sales,Sales Executive,9,Madrid,2021-12-15,41500,6100,pward@company.example,
+E10221,Adam Brooks,1974-03-25,M,Sales,Sales Executive,9,Madrid,2025-12-10,34500,2600,abrooks@company.example,Succession candidate
+E10228,Adam Collins,1980-12-12,M,Sales,Sales Executive,9,Madrid,2020-06-21,36500,4300,acollins@company.example,"Asked for a pay review, call +34 612 345 678"
+E10235,Paul Hughes,1988-01-12,M,Sales,Sales Executive,9,Madrid,2017-07-13,36500,2600,phughes@company.example,Covers for the manager during leave
+E10242,Mark Bennett,1977-09-13,M,Sales,Sales Executive,9,Madrid,2018-10-06,38000,3300,mbennett@company.example,
+E10249,Michael Carter,1975-03-26,M,Sales,Senior Sales Executive,11,Lisbon,2018-03-15,56500,3000,mcarter@company.example,Agree the bonus with Foster
+E10256,Lucas Morgan,1991-12-23,M,Sales,Senior Sales Executive,11,Madrid,2024-08-03,53500,4800,lmorgan@company.example,
+E10263,Julia Bennett,1997-02-08,F,Sales,Senior Sales Executive,11,Lisbon,2016-12-12,58000,5600,jbennett@company.example,
+E10270,Maria Brooks,1988-11-04,F,Sales,Head of Sales,14,Madrid,2018-03-13,87500,16200,mbrooks@company.example,
+E10277,Sophie Parker,1995-08-26,F,Finance,Accountant,9,Madrid,2015-08-17,38500,5700,sparker@company.example,
+E10284,Claire Turner,1985-06-26,F,Finance,Accountant,9,Lisbon,2020-12-16,37000,4700,cturner@company.example,Succession candidate
+E10291,Julia Morgan,1986-07-11,F,Finance,Accountant,9,Madrid,2018-12-14,37500,5600,jmorgan@company.example,"Asked for a pay review, call +34 612 345 678"
+E10298,Daniel Hayes,1993-04-27,M,Finance,Financial Analyst,11,Lisbon,2014-09-01,53500,9900,dhayes@company.example,Covers for the manager during leave
+E10305,Lucas Hughes,1992-03-01,M,Finance,Financial Analyst,11,Madrid,2021-05-03,53500,4800,lhughes@company.example,
+E10312,Daniel Price,1972-01-14,M,Finance,Chief Financial Officer,18,Madrid,2024-03-08,153000,17900,dprice@company.example,Agree the bonus with Carter
+E10319,Thomas Reed,1997-08-23,M,IT,Software Engineer,12,Madrid,2021-09-25,67000,7900,treed@company.example,
+E10326,Anna Brooks,1983-10-18,F,IT,Software Engineer,12,Lisbon,2020-06-11,65000,7100,abrooks@company.example,
+E10333,Paul Price,1985-07-14,M,IT,Software Engineer,12,Madrid,2014-06-04,60500,5600,pprice@company.example,
+E10340,James Turner,1995-12-10,M,IT,Software Engineer,12,Madrid,2020-01-10,63500,6900,jturner@company.example,
+E10347,Helen Parker,1991-05-16,F,IT,Software Engineer,12,Madrid,2025-02-13,69000,13400,hparker@company.example,Succession candidate
+E10354,Laura Walker,1997-10-09,F,IT,Lead Engineer,14,Madrid,2020-10-17,75000,8500,lwalker@company.example,"Asked for a pay review, call +34 612 345 678"
+E10361,Maria Price,1988-10-11,F,IT,Lead Engineer,14,Lisbon,2022-04-24,87000,13300,mprice@company.example,Covers for the manager during leave
+E10368,Adam Price,1975-07-01,M,IT,QA Engineer,10,Barcelona,2016-07-17,47000,4500,aprice@company.example,
+E10375,Lucas Hughes,1987-02-28,M,IT,QA Engineer,10,Madrid,2020-05-14,44000,7400,lhughes@company.example,Agree the bonus with Hughes
+E10382,Peter Hayes,1984-06-05,M,IT,QA Engineer,10,Madrid,2021-02-14,47500,8500,phayes@company.example,
+E10389,Julia Walker,2001-06-14,F,HR,Recruiter,9,Barcelona,2020-09-13,37000,6900,jwalker@company.example,
+E10396,Julia Price,1978-01-08,F,HR,Recruiter,9,Barcelona,2017-07-09,32000,3500,jprice@company.example,
+E10403,Michael Turner,1971-11-26,M,HR,Recruiter,9,Madrid,2016-12-14,35000,5500,mturner@company.example,
+E10410,Helen Hayes,1993-02-05,F,HR,HR Business Partner,12,Madrid,2021-10-21,54000,2900,hhayes@company.example,Succession candidate
+E10417,Anna Carter,1970-04-15,F,HR,HR Business Partner,12,Madrid,2017-05-08,60000,5300,acarter@company.example,"Asked for a pay review, call +34 612 345 678"
+E10424,Sarah Walker,1992-10-02,F,Warehouse,Warehouse Operative,6,Madrid,2016-05-08,22000,1200,swalker@company.example,Covers for the manager during leave
+E10431,Maria Parker,1991-04-11,F,Warehouse,Warehouse Operative,6,Madrid,2024-03-10,24500,4400,mparker@company.example,
+E10438,David Collins,1994-02-15,M,Warehouse,Warehouse Operative,6,Lisbon,2023-04-19,26500,2500,dcollins@company.example,Agree the bonus with Price
+E10445,Kate Turner,1991-11-15,F,Warehouse,Warehouse Operative,6,Madrid,2012-07-26,22000,2700,kturner@company.example,
+E10452,Lucas Foster,1972-08-16,M,Warehouse,Warehouse Operative,6,Madrid,2014-08-04,24000,3000,lfoster@company.example,
+E10459,Peter Turner,1996-05-09,M,Warehouse,Warehouse Manager,11,Lisbon,2014-01-19,50000,6800,pturner@company.example,

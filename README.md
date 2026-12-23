@@ -75,6 +75,18 @@ system) into one table of time to start per requisition, with medians by grade.
 Plain Python 3, nothing to install:
 [hiring-exports-merge/README.md](hiring-exports-merge/README.md).
 
+### [Anonymise pay data for AI tools](salary-anonymizer/)
+
+**[Open the tool](https://olgadimitrovagit.github.io/comp-budget-lab/salary-anonymizer/)**
+
+Replaces names in a pay table with codes before you give the table to an AI
+tool, and shows who can still be recognised by job title, department and
+location. When the AI tool returns its file, the page puts the names back. Pay
+amounts do not change.
+
+Method, input format and how to build and check the page:
+[salary-anonymizer/README.md](salary-anonymizer/README.md).
+
 ## Layout
 
 Each artefact is a folder of its own, with the same shape. **Nothing needs to be
@@ -94,6 +106,9 @@ The salary review calculator takes two input files, so it has two samples,
 `sample-employees.csv` and `sample-salary-ranges.csv`, and keeps its page
 sources in `page/`. So does the vacancy calendar: `sample-positions.csv` and
 `sample-hiring-history.csv`.
+
+The anonymiser has no Excel model. Its example file is
+`sample-payroll-export.csv`, and `method.html` explains how it works.
 
 `index.html` in each folder is generated from its sources; the build command is
 in that artefact's README. The `index.html` at the repository

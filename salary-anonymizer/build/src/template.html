@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 29 10 16 17 3 10z' fill='%23c4c5d5'/%3E%3Cpath d='M3 10 16 17v12L3 22z' fill='%238f8fa3'/%3E%3Cpath d='M29 10 16 17v12l13-7z' fill='%23000'/%3E%3C/svg%3E">
+<style>
+/* Look of the Comp Budget Lab calculators (merit-matrix-calculator/page/src/styles.css).
+   System fonts only: this page takes the reader's data, so it makes no network calls at all. */
+:root{
+  --bg:oklch(.975 .002 240); --ink:oklch(.235 .017 250); --card:oklch(1 0 0);
+  --primary:oklch(.255 .024 250); --primary-ink:oklch(.99 0 0); --tint:oklch(.955 .004 240);
+  --muted:oklch(.51 .014 250); --accent:oklch(.935 .013 205); --line:oklch(.895 .006 240);
+  --teal:oklch(.53 .068 188); --teal-soft:oklch(.945 .027 188);
+  --warn:oklch(.53 .155 26); --warn-bg:oklch(.97 .014 26);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+:root.dark{
+  --bg:oklch(.19 .008 250); --ink:oklch(.92 .005 240); --card:oklch(.225 .009 250);
+  --primary:oklch(.9 .006 240); --primary-ink:oklch(.22 .01 250); --tint:oklch(.27 .008 250);
+  --muted:oklch(.69 .012 240); --accent:oklch(.31 .022 188); --line:oklch(.34 .008 250);
+  --teal:oklch(.72 .075 188); --teal-soft:oklch(.3 .035 188);
+  --warn:oklch(.76 .12 26); --warn-bg:oklch(.28 .03 26);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans)}
+main{max-width:1160px;margin:0 auto;padding:34px 40px 20px}
+h1,h2,h3{text-wrap:balance}
+p,li,.note{text-wrap:pretty}
+.masthead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-bottom:23px}
+.wordmark{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:1.5px}
+.mark{display:flex;align-items:end;gap:3px;height:19px}
+.mark i{display:block;width:4px;height:9px;background:var(--teal)}
+.mark i:nth-child(2){height:14px}
+.mark i:nth-child(3){height:19px;background:var(--ink)}
+/* Way back to the list of tools; on a phone the theme button keeps only its icon. */
+.mast-nav { display: flex; align-items: center; gap: 6px; }
+.tools-link { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); font-size: 12px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.tools-link:hover { background: var(--accent); }
+.tools-link svg { width: 15px; height: 15px; flex: none; }
+@media (max-width: 480px) { .theme-label { display: none; } .tools-link { padding: 0 10px; } }
+.page-header{padding-bottom:29px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:38px;line-height:1.15;font-weight:550;max-width:970px}
+h1 span{display:block}
+h1 .second{color:var(--muted)}
+.header-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px;align-items:end;margin-top:18px}
+.lede{max-width:840px;color:var(--muted);font-size:13px;line-height:1.75}
+.lede p{margin:0}
+.source{display:flex;align-items:center;gap:17px;min-width:0;white-space:nowrap}
+.source-label{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:12px}
+.source-label::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:var(--teal);vertical-align:middle}
+.lead{margin-top:24px;color:var(--muted)}
+.lead p{max-width:900px;margin:8px 0 0}
+/* Tiles of one size: five in a row, three on a tablet, one on a phone. */
+.does{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;margin:12px 0 16px;padding:0;list-style:none}
+.does li{padding:14px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:13px;line-height:1.45}
+.does b{display:block;margin-bottom:4px;color:var(--ink);font-size:15px;font-weight:600}
+.does span{display:block;text-wrap:pretty}
+.does ~ p{margin-top:2px}
+@media (max-width:1078px){
+  .does{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+section{margin-top:20px;padding:26px 28px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+section[hidden]{display:none}
+h2{margin:0;font-size:20px;font-weight:600;line-height:1.3}
+h3{margin:22px 0 8px;font-size:15px;font-weight:600}
+.hint{margin:8px 0 0;color:var(--muted)}
+#next{margin-top:20px}
+ol.hint{margin-top:4px;padding-left:22px}
+.row[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:7px 16px;border:1px solid var(--primary);border-radius:5px;background:var(--primary);color:var(--primary-ink);font:500 14px/1.4 var(--sans);text-decoration:none;cursor:pointer;transition:background .15s,opacity .15s}
+button:hover,.btn:hover{opacity:.9}
+button.ghost,.btn.ghost{background:var(--bg);color:var(--ink);border-color:var(--line)}
+button.ghost:hover,.btn.ghost:hover{background:var(--accent);opacity:1}
+button:disabled{opacity:.5;cursor:not-allowed}
+.small{min-height:32px!important;padding:5px 12px!important;font-size:12px!important}
+button.plain{background:transparent;border-color:transparent;color:var(--muted)}
+.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,.btn:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible + .btn{outline:2px solid var(--teal);outline-offset:2px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.note{color:var(--muted);font-size:13px}
+.note a{color:var(--ink)}
+.status{margin-top:14px;font-weight:600}
+.table-wrap{overflow-x:auto;margin-top:20px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--tint);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+#preview td{white-space:nowrap}
+td.ex{color:var(--muted);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+select{font:inherit;font-size:13px;height:35px;padding:0 10px;border-radius:5px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:260px}
+.verdict{margin-top:18px;padding:13px 16px;border-radius:8px;font-weight:600}
+.verdict.ok{background:var(--teal-soft);color:var(--ink)}
+.verdict.bad{background:var(--warn-bg);color:var(--warn)}
+.warn{margin-top:10px;padding:11px 16px;border-radius:8px;background:var(--warn-bg);color:var(--warn);font-size:14px}
+ol.plan{margin:8px 0 0;padding-left:22px}
+ol.plan li{margin:4px 0}
+.groups{display:grid;gap:8px;margin-top:8px}
+.group b{white-space:nowrap}
+.group{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.group b{color:var(--teal)}
+ul.report{margin:8px 0 0;padding-left:20px}
+.rules{display:grid;gap:14px;margin-top:16px;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;padding-left:44px;position:relative}
+.rules li::before{content:counter(r);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-weight:700;color:var(--teal)}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+footer a{color:inherit}
+@media (max-width:740px){
+  .does{grid-template-columns:minmax(0,1fr)}
+  .does li{padding:12px 14px;font-size:15px}
+}
+@media (min-width:1450px){h1{font-size:44px}}
+@media (max-width:1000px){
+  main{padding:26px 26px 18px}
+  .header-bottom{grid-template-columns:minmax(0,1fr);gap:17px}
+  .source{justify-content:space-between}
+}
+@media (max-width:640px){
+  main{padding:20px 18px}
+  h1{font-size:26px;line-height:1.25}
+  .lede{font-size:12px}
+  .page-header{padding-bottom:24px}
+  .source-label{white-space:normal}
+  section{padding:20px 16px}
+  h2{font-size:18px}
+  td.ex{display:none}
+  th.ex{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="masthead">
+    <div class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Comp Budget Lab</div>
+    <div class="mast-nav"><a class="tools-link" href="../tools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>{{allTools}}</a><button class="plain small" id="theme" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path id="themeIcon" d=""/></svg><span class="theme-label" id="themeName">{{themeAuto}}</span></button></div>
+  </div>
+  <header class="page-header">
+    <h1><span>{{h1a}}</span><span class="second">{{h1b}}</span></h1>
+    <div class="header-bottom">
+      <div class="lede"><!--@@LEDE@@--></div>
+      <div class="source"><span class="source-label" id="source">{{sourceDemo}}</span><a class="btn ghost small" href="method.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>{{methodBtn}}</a></div>
+    </div>
+  </header>
+  <div class="lead"><!--@@LEAD@@--></div>
+
+  <section id="s1">
+    <h2>{{s1}}</h2>
+    <p class="hint">{{s1hint}}</p>
+    <p class="hint"><strong>{{s1totalsB}}</strong> {{s1totals}}</p>
+    <div class="row">
+      <input type="file" id="file" accept=".csv,text/csv"><label class="btn" for="file">{{fileLabel}}</label>
+      <button class="ghost" id="sample" type="button">{{sampleBtn}}</button>
+      <span class="note">{{sampleNote}} · <a id="sampleDl" href="#" download="{{fileSample}}">{{sampleDl}}</a></span>
+    </div>
+    <div id="next">
+      <p class="hint">{{next}}</p>
+      <ol class="hint" start="2"><li>{{next2}}</li><li>{{next3}}</li><li>{{next4}}</li></ol>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="s2" hidden>
+    <h2>{{s2}}</h2>
+    <p class="hint">{{s2hint}}</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>{{thCol}}</th><th>{{thType}}</th><th class="ex">{{thEx}}</th><th>{{thAct}}</th></tr></thead>
+      <tbody id="cols"></tbody>
+    </table></div>
+    <div id="leaks"></div>
+  </section>
+
+  <section id="s3" hidden>
+    <h2>{{s3}}</h2>
+    <p class="hint" id="s3hint"></p>
+    <div id="verdict"></div>
+    <div id="plan"></div>
+    <div id="groups"></div>
+    <div id="cut"></div>
+  </section>
+
+  <section id="s4" hidden>
+    <h2>{{s4}}</h2>
+    <p class="hint">{{s4hint}}</p>
+    <div id="cutNote"></div>
+    <div class="table-wrap"><table id="preview"></table></div>
+    <div class="row">
+      <button id="dlData" type="button">{{dlData}}</button>
+      <button class="ghost" id="copyData" type="button">{{copyData}}</button>
+      <button class="ghost" id="dlKey" type="button">{{dlKey}}</button>
+    </div>
+    <h3>{{reportTitle}}</h3>
+    <ul class="report" id="report"></ul>
+  </section>
+
+  <section id="s5">
+    <h2>{{s5}}</h2>
+    <p class="hint">{{s5hint}}</p>
+    <p class="hint">{{s5hint2}}</p>
+    <p class="hint">{{s5hint3}}</p>
+    <div class="row">
+      <input type="file" id="answerFile" accept=".csv,text/csv"><label class="btn" for="answerFile">{{answerFile}}</label>
+      <input type="file" id="keyFile" accept=".csv,text/csv"><label class="btn ghost" for="keyFile">{{keyFile}}</label>
+      <span class="note" id="keyStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="restoreStatus" role="status" aria-live="polite"></div>
+    <div class="row" id="restoreRow" hidden><button id="restore" type="button">{{restoreBtn}}</button></div>
+  </section>
+
+  <section>
+    <h2>{{rulesTitle}}</h2>
+    <ol class="rules"><li>{{rule2}}</li><li>{{rule3}}</li><li>{{rule4}}</li></ol>
+    <h3>{{limitsTitle}}</h3>
+    <p class="hint">{{limits}}</p>
+  </section>
+
+  <footer>{{author}} · <a href="https://www.linkedin.com/in/olga-dimitrova-04311742a/">LinkedIn</a> · <a href="{{siteUrl}}">{{site}}</a> · {{license}} · {{simulated}}</footer>
+</main>
+
+<script>
+/*@@SAMPLE@@*/
+</script>
+<script>
+/*@@ENGINE@@*/
+</script>
+<script>
+(function () {
+  "use strict";
+  const T = /*@@STRINGS@@*/null;
+  const A = window.CBLAnon;
+  const $ = (id) => document.getElementById(id);
+  const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  let table = null, columns = [], result = null;
+  // Codes drawn for the loaded table: they stay the same whatever is changed later.
+  let codes = {};
+  // The key for step 5: the one saved with the last file handed out, or a loaded key
+  // file, whichever came last. The answer is kept as text, so a key can come after it.
+  let active = null, answer = null, restored = null;
+  // Rows the user took out of the output. They stay out when a column or the
+  // group size changes: nobody comes back into the file unless asked to.
+  let excluded = new Set();
+
+  function download(name, text) {
+    // BOM so Excel opens Cyrillic correctly.
+    const blob = new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  }
+
+  async function copy(text, btn) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const t = document.createElement("textarea");
+      t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+    }
+    const old = btn.textContent; btn.textContent = T.copied;
+    setTimeout(() => (btn.textContent = old), 1400);
+  }
+
+  function sampleCSV() {
+    const rows = window.CBLSample.makeSample(T.lang);
+    return A.toCSV(rows[0], rows.slice(1), T.delimiter);
+  }
+
+  // A refused file also hides the steps, so an earlier table is not taken for this one.
+  function refuse(message) {
+    table = null;
+    $("source").textContent = T.sourceDemo;
+    excluded = new Set();
+    $("status").textContent = message;
+    ["s2", "s3", "s4"].forEach((id) => ($(id).hidden = true));
+    $("next").hidden = false;
+  }
+
+  function load(text) {
+    const t = A.parseTable(text);
+    if (!t.rows.length) return refuse(T.empty);
+    table = t;
+    codes = {};
+    active = null;
+    excluded = new Set();
+    columns = A.analyse(t);
+    $("status").textContent = fmt(T.loaded, { rows: t.rows.length, cols: t.header.length });
+    renderColumns();
+    ["s2", "s3", "s4"].forEach((id) => ($(id).hidden = false));
+    $("next").hidden = true;
+    run();
+  }
+
+  function renderColumns() {
+    $("cols").innerHTML = columns.map((c, i) => {
+      const opts = c.actions.map((a) => `<option value="${a}"${a === c.action ? " selected" : ""}>${esc(T["a_" + a])}</option>`).join("");
+      return `<tr><td><b>${esc(c.name)}</b></td><td>${esc(T["t_" + c.type])}</td><td class="ex" title="${esc(c.example)}">${esc(c.example)}</td><td><select data-i="${i}" aria-label="${esc(c.name)}">${opts}</select></td></tr>`;
+    }).join("");
+  }
+
+  // Fixed on purpose: a group of one or two people points to a person.
+  const K = 3;
+
+  // A bare "14" or "Other" says nothing on its own, so it carries its column name.
+  const named = (col, v) => (/\p{L}/u.test(v) && v !== T.other ? v : `${col}: ${v || "?"}`);
+
+  function opts() { return { k: K, labels: T, skip: excluded, codes }; }
+
+  function run() {
+    if (!table) return;
+    result = A.transform(table, columns, opts());
+
+    // Leaks: contacts left in kept columns, direct identifiers or comments kept as is.
+    $("leaks").innerHTML = A.leaks({ rows: result.source.map((i) => table.rows[i]) }, columns).map(([col, n]) => {
+      return `<div class="warn">${esc(fmt(n === -1 ? T.directWarn : n === -2 ? T.textWarn : T.leakWarn, { col, n }))}</div>`;
+    }).join("") + namesakeNote(result.namesakes.unclear);
+
+    // Small groups.
+    const g = A.smallGroups(result, columns, K);
+    $("s3hint").textContent = fmt(T.s3hint, { k: K });
+    if (!g.columns.length) {
+      $("verdict").innerHTML = `<div class="verdict ok">${esc(T.kNone)}</div>`;
+    } else if (!g.rows) {
+      $("verdict").innerHTML = `<div class="verdict ok">${esc(fmt(T.kOk, { k: K }))}</div><p class="note">${esc(fmt(T.kCols, { cols: g.columns.join(", ") }))}</p>`;
+    } else {
+      $("verdict").innerHTML = `<div class="verdict bad">${esc(fmt(T.kBad, { rows: g.rows, total: result.rows.length, k: K }))}</div><p class="note">${esc(fmt(T.kCols, { cols: g.columns.join(", ") }))}</p>`;
+    }
+    const steps = g.rows ? A.suggestions(table, columns, opts()) : [];
+    if (g.rows) {
+      const items = steps.map((s) => `<li>${esc(fmt(s.action === "rare" ? T.planRare : T.planDrop, { col: s.name, rows: s.rows }))}</li>`).join("");
+      const left = steps.length && steps[steps.length - 1].rows > 0 ? `<p class="hint">${esc(T.planLeft)}</p>` : "";
+      $("plan").innerHTML = steps.length
+        ? `<h3>${esc(T.planTitle)}</h3><ol class="plan">${items}</ol><div class="row"><button class="ghost" id="applyPlan" type="button">${esc(T.planApply)}</button></div>${left}`
+        : "";
+      const btn = $("applyPlan");
+      if (btn) btn.onclick = () => {
+        steps.forEach((s) => { const c = columns.find((x) => x.index === s.index); if (c) c.action = s.action; });
+        renderColumns(); run();
+      };
+      $("groups").innerHTML = `<h3>${esc(T.groupsTitle)}</h3><div class="groups">${g.groups.slice(0, 6).map((x) =>
+        `<div class="group"><span>${x.values.map((v, i) => esc(named(g.columns[i], v))).join(" · ")}</span> <b>${esc(x.n === 1 ? T.groupsN1 : T.groupsN2)}</b></div>`).join("")}</div>`;
+    } else {
+      $("plan").innerHTML = ""; $("groups").innerHTML = "";
+    }
+
+    renderCut(g, steps);
+
+    // Preview and report.
+    const head = `<thead><tr>${result.header.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`;
+    const body = `<tbody>${result.rows.slice(0, 8).map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+    $("preview").innerHTML = head + body;
+    $("report").innerHTML = result.report.map(([c, n]) => `<li><b>${esc(c)}</b>: ${esc(n)}</li>`).join("");
+    $("dlKey").disabled = !result.key.length && !result.removed.length;
+  }
+
+  // One name in several rows and no number to tell whether it is one person.
+  function namesakeNote(names) {
+    if (!names.length) return "";
+    const list = names.slice(0, 3).join(", ") + (names.length > 3 ? "…" : "");
+    return `<div class="warn">${esc(fmt(T.twinsWarn, { n: names.length, names: list }))}</div>`;
+  }
+
+  // Taking people out is offered once simplifying the columns no longer helps, or
+  // straight away when they are at most a tenth of the table: then losing a few
+  // rows costs less than losing a column. Never when it would empty the file.
+  function renderCut(g, steps) {
+    const total = table.rows.length;
+    const few = g.rows * 10 <= result.rows.length;
+    const offer = g.rows > 0 && g.rows < result.rows.length && (few || !steps.length);
+    const parts = [];
+    if (offer) {
+      parts.push(`<h3>${esc(T.cutTitle)}</h3><p class="hint">${esc(steps.length ? T.cutFew : T.cutHint)}</p>`);
+    } else if (g.rows && !steps.length) parts.push(`<p class="hint">${esc(T.cutAll)}</p>`);
+    const note = excluded.size ? `<div class="warn">${esc(fmt(T.cutDone, { n: excluded.size, total }))}</div>` : "";
+    parts.push(note);
+    const buttons = (offer ? `<button id="cutRows" type="button">${esc(fmt(T.cutBtn, { n: g.rows }))}</button>` : "")
+      + (excluded.size ? `<button class="ghost" id="cutUndo" type="button">${esc(T.cutUndo)}</button>` : "");
+    if (buttons) parts.push(`<div class="row">${buttons}</div>`);
+    $("cut").innerHTML = parts.join("");
+    $("cutNote").innerHTML = note;
+    if (offer) $("cutRows").onclick = () => { g.members.forEach((i) => excluded.add(i)); run(); };
+    if (excluded.size) $("cutUndo").onclick = () => { excluded = new Set(); run(); };
+  }
+
+  const plain = (s) => s.replace(/\u00a0/g, " ");
+
+  // What step 5 needs to undo the file as it is right now.
+  const snapshot = () => ({ key: result.key, header: result.header, removed: result.removed, idName: result.idName });
+
+  function keyCSV() {
+    const d = T.delimiter;
+    return A.toCSV([...plain(T.keyHead).split(d), ...(result.idName ? [result.idName] : [])], A.keyRows(snapshot(), plain(T.keyCut)), d);
+  }
+
+  /** Text of a picked CSV, or null when it is not one. */
+  async function readCSV(f) {
+    try {
+      const buf = await f.arrayBuffer();
+      // Workbooks and other binary files contain zero bytes, a CSV never does.
+      if (!/\.csv$/i.test(f.name) || new Uint8Array(buf).includes(0)) return null;
+      return A.decodeBytes(buf, T.lang === "ru" ? "windows-1251" : "windows-1252");
+    } catch (e) { return null; }
+  }
+
+  function renderAnswer() {
+    restored = null;
+    $("restoreRow").hidden = true;
+    if (answer === null) return;
+    const say = (list) => { $("restoreStatus").innerHTML = list.map(([bad, s]) => `<div class="${bad ? "warn" : "status"}">${esc(s)}</div>`).join(""); };
+    if (!active) return say([[true, T.noKey]]);
+    const r = A.restoreTable(answer, active, { comma: T.delimiter === ";" });
+    if (!r.rows.length) return say([[true, T.empty]]);
+    const said = [];
+    if (r.replaced) said.push([false, fmt(T.restored, { n: r.replaced }) + (r.added ? " " + fmt(T.restoredCut, { n: r.added }) : "")]);
+    if (r.unknown) said.push([true, fmt(T.restoredUnknown, { n: r.unknown })]);
+    if (!r.replaced && !r.unknown) said.push([true, T.restoredNone]);
+    if (r.lost && r.replaced) said.push([true, fmt(T.restoredLost, { n: r.lost })]);
+    else if (r.missing.length && r.replaced) said.push([true, fmt(T.restoredMissing, { cols: r.missing.join(", ") })]);
+    say(said);
+    // Codes missing from the key mean a file from another table: nothing to download then.
+    if (!r.replaced || r.unknown) return;
+    restored = r;
+    $("restoreRow").hidden = false;
+  }
+
+  // ---------- events ----------
+
+  $("file").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const text = await readCSV(f);
+    if (text === null) refuse(T.readError);
+    else {
+      load(text);
+      if (table) $("source").textContent = fmt(T.sourceOwn, { name: f.name, rows: table.rows.length });
+    }
+    e.target.value = "";
+  });
+  $("sample").addEventListener("click", () => { load(sampleCSV()); $("source").textContent = T.sourceDemo; });
+  $("sampleDl").addEventListener("click", (e) => { e.preventDefault(); download(T.fileSample, sampleCSV()); });
+  $("cols").addEventListener("change", (e) => {
+    const i = e.target.dataset.i;
+    if (i == null) return;
+    columns[+i].action = e.target.value;
+    run();
+  });
+  const dataCSV = () => { active = snapshot(); return A.toCSV(result.header, result.rows, T.delimiter); };
+  $("dlData").addEventListener("click", () => download(T.fileData, dataCSV()));
+  $("copyData").addEventListener("click", (e) => copy(dataCSV(), e.currentTarget));
+  $("dlKey").addEventListener("click", () => download(T.fileKey, keyCSV()));
+  $("keyFile").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const text = await readCSV(f);
+    const saved = text === null ? null : A.parseKey(text, plain(T.keyCut));
+    if (saved && saved.key.length) {
+      active = saved;
+      $("keyStatus").textContent = fmt(T.keyLoaded, { n: saved.key.length, m: saved.removed.length });
+      renderAnswer();
+    } else $("keyStatus").textContent = T.keyBad;
+    e.target.value = "";
+  });
+  $("answerFile").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    answer = await readCSV(f);
+    if (answer !== null) renderAnswer();
+    else {
+      restored = null;
+      $("restoreRow").hidden = true;
+      $("restoreStatus").innerHTML = `<div class="warn">${esc(T.answerBad)}</div>`;
+    }
+    e.target.value = "";
+  });
+  $("restore").addEventListener("click", () => download(T.fileAnswer, A.toCSV(restored.header, restored.rows, T.delimiter)));
+
+  // ---------- theme: auto, light, dark, as in the other tools ----------
+
+  const themes = [
+    ["themeAuto", "M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 21h8M12 17v4"],
+    ["themeLight", "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"],
+    ["themeDark", "M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"],
+  ];
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  let theme = 0;
+  function paint() {
+    document.documentElement.classList.toggle("dark", theme === 2 || (theme === 0 && media.matches));
+    $("themeName").textContent = T[themes[theme][0]];
+    $("theme").setAttribute("aria-label", T[themes[theme][0]]);
+    $("themeIcon").setAttribute("d", themes[theme][1]);
+  }
+  $("theme").addEventListener("click", () => { theme = (theme + 1) % 3; paint(); });
+  media.addEventListener("change", paint);
+  paint();
+})();
+</script>
+</body>
+</html>
